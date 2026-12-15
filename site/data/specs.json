@@ -1,0 +1,1984 @@
+{
+ "commit": "6726d837a98660485be43d50876b278724174d9f",
+ "classes": [
+  {
+   "id": 1,
+   "name": "Warrior",
+   "specs": [
+    {
+     "key": "warrior/arms",
+     "name": "Arms",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "warrior/dps:Pre-BiS - Arms",
+       "name": "Pre-BiS - Arms",
+       "source": "sim",
+       "file": "ui/specs/warrior/dps/presets.ts",
+       "line": 115,
+       "comment": "Measured on the Pre-BiS Arms gear with Stance Dance on, and with Arms talents that take Booming Voice and two Improved Bloodrage points in place of Enrage and Reckless Swings. The gear sits at the 8% hit cap. Hit is its value below it.",
+       "stats": {
+        "Strength": 2.2,
+        "Agility": 1.76,
+        "AttackPower": 1,
+        "ArmorPenetration": 0.46,
+        "HitRating": 5.03,
+        "HasteRating": 1.29,
+        "CritRating": 2.32,
+        "ExpertiseRating": 1.57
+       },
+       "pseudo": {
+        "MainHandDps": 16.71,
+        "OffHandDps": 0
+       },
+       "caps": {
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        },
+        "HitRating": {
+         "breaks": [
+          80.0,
+          270.0
+         ],
+         "post": [
+          0.5700000000000001,
+          0.0
+         ],
+         "pct": [
+          8.0,
+          27.0
+         ],
+         "kind": "MeleeHitPercent",
+         "soft": true
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "warrior/fury",
+     "name": "Fury",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "warrior/dps:Pre-BiS - Fury",
+       "name": "Pre-BiS - Fury",
+       "source": "sim",
+       "file": "ui/specs/warrior/dps/presets.ts",
+       "line": 84,
+       "comment": "Measured on Pre-BiS Fury gear with Gauntlets of Heroism, Titanic Leggings and Hand of Justice, and with Fury talents that take Booming Voice and no Enrage.",
+       "stats": {
+        "Strength": 2.2,
+        "Agility": 1.7,
+        "AttackPower": 1,
+        "ArmorPenetration": 0.39,
+        "HitRating": 1.69,
+        "HasteRating": 1.76,
+        "CritRating": 2.26,
+        "ExpertiseRating": 2.35
+       },
+       "pseudo": {
+        "MainHandDps": 12.59,
+        "OffHandDps": 2.66
+       },
+       "caps": {
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        },
+        "HitRating": {
+         "breaks": [
+          80.0,
+          270.0
+         ],
+         "post": [
+          0.5700000000000001,
+          0.0
+         ],
+         "pct": [
+          8.0,
+          27.0
+         ],
+         "kind": "MeleeHitPercent",
+         "soft": true
+        }
+       }
+      },
+      {
+       "id": "warrior/dps:Pre-BiS - Fury 2H",
+       "name": "Pre-BiS - Fury 2H",
+       "source": "sim",
+       "file": "ui/specs/warrior/dps/presets.ts",
+       "line": 159,
+       "comment": "Measured on the Pre-BiS Fury 2H gear and talents. The gear sits at the 8% hit cap. Hit is its value below it.",
+       "stats": {
+        "Strength": 2.2,
+        "Agility": 1.94,
+        "AttackPower": 1,
+        "ArmorPenetration": 0.46,
+        "HitRating": 5.17,
+        "HasteRating": 2.06,
+        "CritRating": 2.55,
+        "ExpertiseRating": 2.26
+       },
+       "pseudo": {
+        "MainHandDps": 13.89,
+        "OffHandDps": 0
+       },
+       "caps": {
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        },
+        "HitRating": {
+         "breaks": [
+          80.0,
+          270.0
+         ],
+         "post": [
+          0.5700000000000001,
+          0.0
+         ],
+         "pct": [
+          8.0,
+          27.0
+         ],
+         "kind": "MeleeHitPercent",
+         "soft": true
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "warrior/protection",
+     "name": "Protection",
+     "role": "tank",
+     "weightSets": [
+      {
+       "id": "warrior/protection:Pre-BiS - Balanced",
+       "name": "Pre-BiS - Balanced",
+       "source": "sim",
+       "file": "ui/specs/warrior/protection/presets.ts",
+       "line": 72,
+       "comment": "",
+       "stats": {
+        "Stamina": 1.15,
+        "HP5": 0.07,
+        "Strength": 0.63,
+        "Agility": 0.58,
+        "AttackPower": 0.27,
+        "HitRating": 0.04,
+        "CritRating": 0.43,
+        "HasteRating": 0.26,
+        "ExpertiseRating": 2.06,
+        "ArmorPenetration": 0.11,
+        "DefenseRating": 0.41,
+        "BlockRating": 0,
+        "BlockValue": 0.8,
+        "DodgeRating": 0.11,
+        "ParryRating": 0.13,
+        "Armor": 0.07,
+        "BonusArmor": 0.07,
+        "ArmorNoMods": 0.07
+       },
+       "pseudo": {
+        "MainHandDps": 1.38
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "MeleeHitPercent"
+        },
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        }
+       }
+      },
+      {
+       "id": "warrior/protection:Pre-BiS - Offensive",
+       "name": "Pre-BiS - Offensive",
+       "source": "sim",
+       "file": "ui/specs/warrior/protection/presets.ts",
+       "line": 43,
+       "comment": "Measured on each Pre-BiS gear set with its talents and the preset rotation, against the sim tests' default target with no creature type, on the healing model TestPreBiSEp sets: 0.6 x the threat weights (Strength = 1) plus 1.15 x the TMI weights (Stamina = 1). Both sets sit at or past the 8% hit cap, and hit is its value past it. Block rating measures within noise of zero on both. ArmorNoMods weighs as Armor. The healing model's Inspiration scales only Armor, and the two measure less than 0.01 apart.",
+       "stats": {
+        "Stamina": 1.15,
+        "HP5": 0.13,
+        "Strength": 0.62,
+        "Agility": 0.6,
+        "AttackPower": 0.27,
+        "HitRating": 0.07,
+        "CritRating": 0.44,
+        "HasteRating": 0.27,
+        "ExpertiseRating": 3.55,
+        "ArmorPenetration": 0.11,
+        "DefenseRating": 0.54,
+        "BlockRating": 0,
+        "BlockValue": 0.78,
+        "DodgeRating": 0.11,
+        "ParryRating": 0.17,
+        "Armor": 0.09,
+        "BonusArmor": 0.09,
+        "ArmorNoMods": 0.09
+       },
+       "pseudo": {
+        "MainHandDps": 1.41
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "MeleeHitPercent"
+        },
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Paladin",
+   "specs": [
+    {
+     "key": "paladin/holy",
+     "name": "Holy",
+     "role": "healer",
+     "weightSets": [
+      {
+       "id": "fallback:paladin/holy/stat-priority-pve-healer",
+       "name": "Fallback (healer)",
+       "source": "fallback",
+       "stats": {
+        "HealingPower": 1.0,
+        "Intellect": 0.4475,
+        "CritRating": 0.4275,
+        "Spirit": 0.3075,
+        "MP5": 0.2625,
+        "HasteRating": 0.2
+       },
+       "pseudo": {},
+       "caps": {},
+       "derivation": "Rule F2: Healing Power = 1; other stats use the average WoWSims Priest healer preset magnitudes [0.4475, 0.4275, 0.3075, 0.2625, 0.2] re-ordered by Wowhead's priority (Intellect > CritRating > Spirit > MP5 > HasteRating). Wowhead: healing power > intellect > crit > spirit/MP5; haste not ranked, so last.",
+       "refs": [
+        "https://www.wowhead.com/forever/guide/classes/paladin/holy/stat-priority-pve-healer",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/priest/healer/presets.ts"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "paladin/protection",
+     "name": "Protection",
+     "role": "tank",
+     "weightSets": [
+      {
+       "id": "fallback:paladin/protection",
+       "name": "Fallback (tank)",
+       "source": "fallback",
+       "stats": {
+        "Stamina": 1.15,
+        "HP5": 0.07,
+        "Strength": 0.63,
+        "Agility": 0.58,
+        "AttackPower": 0.27,
+        "HitRating": 0.63,
+        "CritRating": 0.43,
+        "HasteRating": 0.26,
+        "ExpertiseRating": 2.06,
+        "ArmorPenetration": 0.11,
+        "DefenseRating": 0.41,
+        "BlockRating": 0,
+        "BlockValue": 0.8,
+        "DodgeRating": 0.11,
+        "ParryRating": 0.13,
+        "Armor": 0.07,
+        "BonusArmor": 0.07,
+        "ArmorNoMods": 0.07,
+        "SpellDamage": 0.89,
+        "HolyDamage": 0.89
+       },
+       "pseudo": {
+        "MainHandDps": 1.38
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "MeleeHitPercent"
+        },
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        }
+       },
+       "derivation": "Rule F3: WoWSims simulated Warrior Protection Balanced weights; Spell/Holy Damage = midpoint of Stamina and Strength (0.89); hit below 8% = Strength weight. Order per Wowhead: Stamina > Spell Power > Hit > Defense > Armor > Expertise.",
+       "refs": [
+        "https://www.wowhead.com/forever/guide/classes/paladin/protection/stat-priority-pve-tank",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/warrior/protection/presets.ts"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "paladin/retribution",
+     "name": "Retribution",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "paladin/retribution:Unsealed Wrath",
+       "name": "Unsealed Wrath",
+       "source": "sim",
+       "file": "ui/specs/paladin/retribution/presets.ts",
+       "line": 71,
+       "comment": "",
+       "stats": {
+        "Strength": 2.4,
+        "Agility": 1.91,
+        "Intellect": 1.48,
+        "SpellDamage": 1.95,
+        "HolyDamage": 1.59,
+        "SpellPiercing": 0.66,
+        "AttackPower": 1,
+        "HitRating": 7.76,
+        "CritRating": 2.74,
+        "HasteRating": 3.53,
+        "ArmorPenetration": 0.23,
+        "ExpertiseRating": 5.45,
+        "MP5": 0.01
+       },
+       "pseudo": {
+        "MainHandDps": 14.14
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "MeleeHitPercent"
+        },
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        }
+       }
+      },
+      {
+       "id": "paladin/retribution:Holy Shock",
+       "name": "Holy Shock",
+       "source": "sim",
+       "file": "ui/specs/paladin/retribution/presets.ts",
+       "line": 45,
+       "comment": "Simmed on each build's gear set, talents and consumables, which reach the 8% melee hit cap or pass it. More hit adds only spell hit there, so the hit weights come from a run 2% under the cap and the other weights from the set itself.",
+       "stats": {
+        "Strength": 2.4,
+        "Agility": 1.91,
+        "Intellect": 1.77,
+        "SpellDamage": 2.47,
+        "HolyDamage": 2.06,
+        "SpellPiercing": 0.84,
+        "AttackPower": 1,
+        "HitRating": 7.23,
+        "CritRating": 3,
+        "HasteRating": 2.73,
+        "ArmorPenetration": 0.22,
+        "ExpertiseRating": 4.81,
+        "MP5": 0.01
+       },
+       "pseudo": {
+        "MainHandDps": 14.02
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "MeleeHitPercent"
+        },
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Hunter",
+   "specs": [
+    {
+     "key": "hunter/beastmastery",
+     "name": "Beast Mastery",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "hunter/dps:Weave",
+       "name": "Weave",
+       "source": "sim",
+       "file": "ui/specs/hunter/dps/presets.ts",
+       "line": 56,
+       "comment": "Measured in Agility on each playstyle's Pre-BiS set and build (MM for the turret) over a three minute fight. The sets sit at the 8% hit cap, so hit is measured with 20 hit rating taken off, for its value below the cap.",
+       "stats": {
+        "Agility": 1,
+        "Strength": 0.22,
+        "Intellect": 0.44,
+        "Spirit": 0.03,
+        "AttackPower": 0.2,
+        "RangedAttackPower": 0.19,
+        "ArmorPenetration": 0.14,
+        "HitRating": 1.43,
+        "CritRating": 0.83,
+        "HasteRating": 0.52,
+        "ExpertiseRating": 0.64,
+        "MP5": 0.1
+       },
+       "pseudo": {
+        "MainHandDps": 2.93,
+        "RangedDps": 1.63
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "RangedHitPercent",
+         "soft": true
+        }
+       }
+      },
+      {
+       "id": "hunter/dps:Turret",
+       "name": "Turret",
+       "source": "sim",
+       "file": "ui/specs/hunter/dps/presets.ts",
+       "line": 79,
+       "comment": "",
+       "stats": {
+        "Agility": 1,
+        "Intellect": 0.81,
+        "Spirit": 0.21,
+        "RangedAttackPower": 0.34,
+        "ArmorPenetration": 0.12,
+        "HitRating": 1.32,
+        "CritRating": 0.87,
+        "HasteRating": 0.71,
+        "MP5": 0.66
+       },
+       "pseudo": {
+        "RangedDps": 3.29
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "RangedHitPercent",
+         "soft": true
+        }
+       }
+      },
+      {
+       "id": "hunter/dps:Melee",
+       "name": "Melee",
+       "source": "sim",
+       "file": "ui/specs/hunter/dps/presets.ts",
+       "line": 98,
+       "comment": "",
+       "stats": {
+        "Agility": 1,
+        "Strength": 0.38,
+        "Intellect": 0.69,
+        "AttackPower": 0.34,
+        "RangedAttackPower": 0.14,
+        "ArmorPenetration": 0.15,
+        "HitRating": 2.32,
+        "CritRating": 1.13,
+        "HasteRating": 0.83,
+        "ExpertiseRating": 1.84,
+        "MP5": 0.22
+       },
+       "pseudo": {
+        "MainHandDps": 4.5,
+        "OffHandDps": 1.08,
+        "RangedDps": 0.23
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "RangedHitPercent",
+         "soft": true
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "hunter/marksmanship",
+     "name": "Marksmanship",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "hunter/dps:Turret",
+       "name": "Turret",
+       "source": "sim",
+       "file": "ui/specs/hunter/dps/presets.ts",
+       "line": 79,
+       "comment": "",
+       "stats": {
+        "Agility": 1,
+        "Intellect": 0.81,
+        "Spirit": 0.21,
+        "RangedAttackPower": 0.34,
+        "ArmorPenetration": 0.12,
+        "HitRating": 1.32,
+        "CritRating": 0.87,
+        "HasteRating": 0.71,
+        "MP5": 0.66
+       },
+       "pseudo": {
+        "RangedDps": 3.29
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "RangedHitPercent",
+         "soft": true
+        }
+       }
+      },
+      {
+       "id": "hunter/dps:Weave",
+       "name": "Weave",
+       "source": "sim",
+       "file": "ui/specs/hunter/dps/presets.ts",
+       "line": 56,
+       "comment": "Measured in Agility on each playstyle's Pre-BiS set and build (MM for the turret) over a three minute fight. The sets sit at the 8% hit cap, so hit is measured with 20 hit rating taken off, for its value below the cap.",
+       "stats": {
+        "Agility": 1,
+        "Strength": 0.22,
+        "Intellect": 0.44,
+        "Spirit": 0.03,
+        "AttackPower": 0.2,
+        "RangedAttackPower": 0.19,
+        "ArmorPenetration": 0.14,
+        "HitRating": 1.43,
+        "CritRating": 0.83,
+        "HasteRating": 0.52,
+        "ExpertiseRating": 0.64,
+        "MP5": 0.1
+       },
+       "pseudo": {
+        "MainHandDps": 2.93,
+        "RangedDps": 1.63
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "RangedHitPercent",
+         "soft": true
+        }
+       }
+      },
+      {
+       "id": "hunter/dps:Melee",
+       "name": "Melee",
+       "source": "sim",
+       "file": "ui/specs/hunter/dps/presets.ts",
+       "line": 98,
+       "comment": "",
+       "stats": {
+        "Agility": 1,
+        "Strength": 0.38,
+        "Intellect": 0.69,
+        "AttackPower": 0.34,
+        "RangedAttackPower": 0.14,
+        "ArmorPenetration": 0.15,
+        "HitRating": 2.32,
+        "CritRating": 1.13,
+        "HasteRating": 0.83,
+        "ExpertiseRating": 1.84,
+        "MP5": 0.22
+       },
+       "pseudo": {
+        "MainHandDps": 4.5,
+        "OffHandDps": 1.08,
+        "RangedDps": 0.23
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "RangedHitPercent",
+         "soft": true
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "hunter/survival",
+     "name": "Survival",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "hunter/dps:Melee",
+       "name": "Melee",
+       "source": "sim",
+       "file": "ui/specs/hunter/dps/presets.ts",
+       "line": 98,
+       "comment": "",
+       "stats": {
+        "Agility": 1,
+        "Strength": 0.38,
+        "Intellect": 0.69,
+        "AttackPower": 0.34,
+        "RangedAttackPower": 0.14,
+        "ArmorPenetration": 0.15,
+        "HitRating": 2.32,
+        "CritRating": 1.13,
+        "HasteRating": 0.83,
+        "ExpertiseRating": 1.84,
+        "MP5": 0.22
+       },
+       "pseudo": {
+        "MainHandDps": 4.5,
+        "OffHandDps": 1.08,
+        "RangedDps": 0.23
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "RangedHitPercent",
+         "soft": true
+        }
+       }
+      },
+      {
+       "id": "hunter/dps:Weave",
+       "name": "Weave",
+       "source": "sim",
+       "file": "ui/specs/hunter/dps/presets.ts",
+       "line": 56,
+       "comment": "Measured in Agility on each playstyle's Pre-BiS set and build (MM for the turret) over a three minute fight. The sets sit at the 8% hit cap, so hit is measured with 20 hit rating taken off, for its value below the cap.",
+       "stats": {
+        "Agility": 1,
+        "Strength": 0.22,
+        "Intellect": 0.44,
+        "Spirit": 0.03,
+        "AttackPower": 0.2,
+        "RangedAttackPower": 0.19,
+        "ArmorPenetration": 0.14,
+        "HitRating": 1.43,
+        "CritRating": 0.83,
+        "HasteRating": 0.52,
+        "ExpertiseRating": 0.64,
+        "MP5": 0.1
+       },
+       "pseudo": {
+        "MainHandDps": 2.93,
+        "RangedDps": 1.63
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "RangedHitPercent",
+         "soft": true
+        }
+       }
+      },
+      {
+       "id": "hunter/dps:Turret",
+       "name": "Turret",
+       "source": "sim",
+       "file": "ui/specs/hunter/dps/presets.ts",
+       "line": 79,
+       "comment": "",
+       "stats": {
+        "Agility": 1,
+        "Intellect": 0.81,
+        "Spirit": 0.21,
+        "RangedAttackPower": 0.34,
+        "ArmorPenetration": 0.12,
+        "HitRating": 1.32,
+        "CritRating": 0.87,
+        "HasteRating": 0.71,
+        "MP5": 0.66
+       },
+       "pseudo": {
+        "RangedDps": 3.29
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "RangedHitPercent",
+         "soft": true
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Rogue",
+   "specs": [
+    {
+     "key": "rogue/assassination",
+     "name": "Assassination",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "rogue/dps:Assassination",
+       "name": "Assassination",
+       "source": "sim",
+       "file": "ui/specs/rogue/dps/presets.ts",
+       "line": 144,
+       "comment": "",
+       "stats": {
+        "Stamina": 0.01,
+        "Agility": 2.06,
+        "Strength": 1.1,
+        "CritRating": 2.02,
+        "HasteRating": 1.93,
+        "HitRating": 2.8,
+        "ExpertiseRating": 2.77,
+        "ArmorPenetration": 0.4,
+        "SpellPiercing": 0.65,
+        "AttackPower": 1.0,
+        "PhysicalDamage": 10.55
+       },
+       "pseudo": {
+        "MainHandDps": 8.44,
+        "OffHandDps": 4.16
+       },
+       "caps": {
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        },
+        "HitRating": {
+         "breaks": [
+          80.0,
+          270.0
+         ],
+         "post": [
+          3.06,
+          0.0
+         ],
+         "pct": [
+          8.0,
+          27.0
+         ],
+         "kind": "MeleeHitPercent",
+         "soft": true
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "rogue/combat",
+     "name": "Combat",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "rogue/dps:Combat Sinister",
+       "name": "Combat Sinister",
+       "source": "sim",
+       "file": "ui/specs/rogue/dps/presets.ts",
+       "line": 75,
+       "comment": "Preset options for EP weights",
+       "stats": {
+        "Stamina": 0.01,
+        "Agility": 1.96,
+        "Strength": 1.1,
+        "CritRating": 1.7,
+        "HasteRating": 1.72,
+        "HitRating": 2.42,
+        "ExpertiseRating": 2.55,
+        "ArmorPenetration": 0.41,
+        "SpellPiercing": 0.19,
+        "AttackPower": 1.0,
+        "PhysicalDamage": 7.97
+       },
+       "pseudo": {
+        "MainHandDps": 10.57,
+        "OffHandDps": 2.93
+       },
+       "caps": {
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        },
+        "HitRating": {
+         "breaks": [
+          80.0,
+          270.0
+         ],
+         "post": [
+          3.06,
+          0.0
+         ],
+         "pct": [
+          8.0,
+          27.0
+         ],
+         "kind": "MeleeHitPercent",
+         "soft": true
+        }
+       }
+      },
+      {
+       "id": "rogue/dps:Combat Daggers",
+       "name": "Combat Daggers",
+       "source": "sim",
+       "file": "ui/specs/rogue/dps/presets.ts",
+       "line": 98,
+       "comment": "",
+       "stats": {
+        "Stamina": 0.01,
+        "Agility": 1.95,
+        "Strength": 1.1,
+        "CritRating": 1.68,
+        "HasteRating": 1.7,
+        "HitRating": 2.35,
+        "ExpertiseRating": 2.21,
+        "ArmorPenetration": 0.43,
+        "SpellPiercing": 0.21,
+        "AttackPower": 1.0,
+        "PhysicalDamage": 9.9
+       },
+       "pseudo": {
+        "MainHandDps": 10.18,
+        "OffHandDps": 2.97
+       },
+       "caps": {
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        },
+        "HitRating": {
+         "breaks": [
+          80.0,
+          270.0
+         ],
+         "post": [
+          3.06,
+          0.0
+         ],
+         "pct": [
+          8.0,
+          27.0
+         ],
+         "kind": "MeleeHitPercent",
+         "soft": true
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "rogue/subtlety",
+     "name": "Subtlety",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "rogue/dps:Subtlety",
+       "name": "Subtlety",
+       "source": "sim",
+       "file": "ui/specs/rogue/dps/presets.ts",
+       "line": 121,
+       "comment": "",
+       "stats": {
+        "Stamina": 0.01,
+        "Agility": 1.93,
+        "Strength": 1.1,
+        "CritRating": 1.63,
+        "HasteRating": 1.43,
+        "HitRating": 2.12,
+        "ExpertiseRating": 2.42,
+        "ArmorPenetration": 0.33,
+        "SpellPiercing": 0.16,
+        "AttackPower": 1.0,
+        "PhysicalDamage": 6.83
+       },
+       "pseudo": {
+        "MainHandDps": 10.47,
+        "OffHandDps": 2.27
+       },
+       "caps": {
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        },
+        "HitRating": {
+         "breaks": [
+          80.0,
+          270.0
+         ],
+         "post": [
+          3.06,
+          0.0
+         ],
+         "pct": [
+          8.0,
+          27.0
+         ],
+         "kind": "MeleeHitPercent",
+         "soft": true
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Priest",
+   "specs": [
+    {
+     "key": "priest/discipline",
+     "name": "Discipline",
+     "role": "healer",
+     "weightSets": [
+      {
+       "id": "priest/healer:Disc Single-Target",
+       "name": "Disc Single-Target",
+       "source": "preset",
+       "file": "ui/specs/priest/healer/presets.ts",
+       "line": 45,
+       "comment": "",
+       "stats": {
+        "HealingPower": 1.0,
+        "CritRating": 0.7,
+        "HasteRating": 0.15,
+        "Intellect": 0.2,
+        "Spirit": 0.15,
+        "MP5": 0.4
+       },
+       "pseudo": {},
+       "caps": {}
+      },
+      {
+       "id": "priest/healer:Disc Raid Healing",
+       "name": "Disc Raid Healing",
+       "source": "preset",
+       "file": "ui/specs/priest/healer/presets.ts",
+       "line": 57,
+       "comment": "",
+       "stats": {
+        "HealingPower": 1.0,
+        "CritRating": 0.48,
+        "HasteRating": 0.1,
+        "Intellect": 0.2,
+        "Spirit": 0.1,
+        "MP5": 0.19
+       },
+       "pseudo": {},
+       "caps": {}
+      }
+     ]
+    },
+    {
+     "key": "priest/holy",
+     "name": "Holy",
+     "role": "healer",
+     "weightSets": [
+      {
+       "id": "priest/healer:Holy Single-Target",
+       "name": "Holy Single-Target",
+       "source": "preset",
+       "file": "ui/specs/priest/healer/presets.ts",
+       "line": 69,
+       "comment": "",
+       "stats": {
+        "HealingPower": 1.0,
+        "CritRating": 0.3,
+        "HasteRating": 0.5,
+        "Intellect": 0.35,
+        "Spirit": 0.3,
+        "MP5": 0.6
+       },
+       "pseudo": {},
+       "caps": {}
+      },
+      {
+       "id": "priest/healer:Holy Raid Healing",
+       "name": "Holy Raid Healing",
+       "source": "preset",
+       "file": "ui/specs/priest/healer/presets.ts",
+       "line": 81,
+       "comment": "",
+       "stats": {
+        "HealingPower": 1.0,
+        "CritRating": 0.23,
+        "HasteRating": 0.48,
+        "Intellect": 0.3,
+        "Spirit": 0.25,
+        "MP5": 0.6
+       },
+       "pseudo": {},
+       "caps": {}
+      },
+      {
+       "id": "priest/dps:Smite",
+       "name": "Smite (damage)",
+       "source": "sim",
+       "file": "ui/specs/priest/dps/presets.ts",
+       "line": 32,
+       "comment": "",
+       "stats": {
+        "Intellect": 0.58,
+        "SpellDamage": 1.0,
+        "HolyDamage": 0.81,
+        "ShadowDamage": 0.19,
+        "Spirit": 0.57,
+        "HitRating": 0.37,
+        "CritRating": 0.32,
+        "HasteRating": 0.43,
+        "MP5": 1.46
+       },
+       "pseudo": {},
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          170.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          17.0
+         ],
+         "kind": "SchoolHitPercentShadow"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "priest/shadow",
+     "name": "Shadow",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "priest/dps:Shadow",
+       "name": "Shadow",
+       "source": "sim",
+       "file": "ui/specs/priest/dps/presets.ts",
+       "line": 18,
+       "comment": "Measured with the sim's stat weights on the defaults.siml build. Haste rating loses damage on it.",
+       "stats": {
+        "Intellect": 0.26,
+        "SpellDamage": 1.0,
+        "ShadowDamage": 1.0,
+        "SpellPiercing": 2.49,
+        "HitRating": 1.2,
+        "CritRating": 0.99,
+        "HasteRating": -0.09,
+        "MP5": 0.01
+       },
+       "pseudo": {},
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          170.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          17.0
+         ],
+         "kind": "SchoolHitPercentShadow"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Shaman",
+   "specs": [
+    {
+     "key": "shaman/elemental",
+     "name": "Elemental",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "shaman/elemental:Default",
+       "name": "Default",
+       "source": "sim",
+       "file": "ui/specs/shaman/elemental/presets.ts",
+       "line": 25,
+       "comment": "Measured on the earlier Testing gear with the talents 5500331023001351-05500001-053 over a three minute fight. Hit is its value below the 17% cap.",
+       "stats": {
+        "Intellect": 0.19,
+        "Spirit": 0.02,
+        "SpellDamage": 1,
+        "FireDamage": 0.31,
+        "NatureDamage": 0.69,
+        "SpellPiercing": 1.81,
+        "HitRating": 1.18,
+        "CritRating": 0.61,
+        "HasteRating": 1.23,
+        "MP5": 0.04
+       },
+       "pseudo": {},
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          170.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          17.0
+         ],
+         "kind": "SchoolHitPercentNature"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "shaman/enhancement",
+     "name": "Enhancement",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "shaman/enhancement:Pre-BiS",
+       "name": "Pre-BiS",
+       "source": "sim",
+       "file": "ui/specs/shaman/enhancement/presets.ts",
+       "line": 26,
+       "comment": "Measured on the Default build over a three minute fight. The gear sits at the 8% melee hit cap, where more hit adds only spell hit, so hit is measured with 40 hit rating taken off, for its value below the cap.",
+       "stats": {
+        "Strength": 2.2,
+        "Agility": 1.54,
+        "Intellect": 2.21,
+        "Spirit": 0.28,
+        "AttackPower": 1,
+        "HitRating": 7.7,
+        "CritRating": 2.91,
+        "HasteRating": 2.52,
+        "ExpertiseRating": 5.02,
+        "ArmorPenetration": 0.39,
+        "SpellDamage": 1.38,
+        "FireDamage": 0.69,
+        "NatureDamage": 0.69,
+        "SpellPiercing": 3.09
+       },
+       "pseudo": {
+        "MainHandDps": 14.44
+       },
+       "caps": {
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        },
+        "HitRating": {
+         "breaks": [
+          80.0,
+          200.0,
+          270.0
+         ],
+         "post": [
+          2.2399999999999998,
+          1.73,
+          0.0
+         ],
+         "pct": [
+          8.0,
+          20.0,
+          27.0
+         ],
+         "kind": "MeleeHitPercent",
+         "soft": true
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "shaman/restoration",
+     "name": "Restoration",
+     "role": "healer",
+     "weightSets": [
+      {
+       "id": "fallback:shaman/restoration/stat-priority-pve-healer",
+       "name": "Fallback (healer)",
+       "source": "fallback",
+       "stats": {
+        "HealingPower": 1.0,
+        "CritRating": 0.4475,
+        "HasteRating": 0.4275,
+        "Intellect": 0.3075,
+        "Spirit": 0.2625,
+        "MP5": 0.2
+       },
+       "pseudo": {},
+       "caps": {},
+       "derivation": "Rule F2: Healing Power = 1; other stats use the average WoWSims Priest healer preset magnitudes [0.4475, 0.4275, 0.3075, 0.2625, 0.2] re-ordered by Wowhead's priority (CritRating > HasteRating > Intellect > Spirit > MP5). Wowhead: healing > crit > haste > intellect > spirit > MP5.",
+       "refs": [
+        "https://www.wowhead.com/forever/guide/classes/shaman/restoration/stat-priority-pve-healer",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/priest/healer/presets.ts"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Mage",
+   "specs": [
+    {
+     "key": "mage/arcane",
+     "name": "Arcane",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "fallback:mage/arcane/stat-priority-pve-dps",
+       "name": "Fallback (caster)",
+       "source": "fallback",
+       "stats": {
+        "Intellect": 0.23,
+        "Spirit": 0.02,
+        "SpellPiercing": 2.15,
+        "HitRating": 1.18,
+        "CritRating": 0.72,
+        "HasteRating": 1,
+        "MP5": 0.04,
+        "SpellDamage": 1.0,
+        "ArcaneDamage": 1.0
+       },
+       "pseudo": {},
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          170.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          17
+         ],
+         "kind": "SpellHitPercent"
+        }
+       },
+       "derivation": "Rule F1: median of WoWSims simulated caster weights (Balance, Elemental, Shadow) for each stat; main school per Wowhead; hit cap 17% per Wowhead. Wowhead: hit to 17% > spell damage > crit > haste.",
+       "refs": [
+        "https://www.wowhead.com/forever/guide/classes/mage/arcane/stat-priority-pve-dps",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/druid/balance/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/shaman/elemental/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/priest/dps/presets.ts"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "mage/fire",
+     "name": "Fire",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "fallback:mage/fire/stat-priority-pve-dps",
+       "name": "Fallback (caster)",
+       "source": "fallback",
+       "stats": {
+        "Intellect": 0.23,
+        "Spirit": 0.02,
+        "SpellPiercing": 2.15,
+        "HitRating": 1.18,
+        "CritRating": 0.72,
+        "HasteRating": 1,
+        "MP5": 0.04,
+        "SpellDamage": 1.0,
+        "FireDamage": 1.0
+       },
+       "pseudo": {},
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          170.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          17
+         ],
+         "kind": "SpellHitPercent"
+        }
+       },
+       "derivation": "Rule F1: median of WoWSims simulated caster weights (Balance, Elemental, Shadow) for each stat; main school per Wowhead; hit cap 17% per Wowhead. Wowhead: hit to 17% > spell damage (incl. fire) > crit > haste.",
+       "refs": [
+        "https://www.wowhead.com/forever/guide/classes/mage/fire/stat-priority-pve-dps",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/druid/balance/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/shaman/elemental/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/priest/dps/presets.ts"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "mage/frost",
+     "name": "Frost",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "fallback:mage/frost/stat-priority-pve-dps",
+       "name": "Fallback (caster)",
+       "source": "fallback",
+       "stats": {
+        "Intellect": 0.23,
+        "Spirit": 0.02,
+        "SpellPiercing": 2.15,
+        "HitRating": 1.18,
+        "CritRating": 0.72,
+        "HasteRating": 1,
+        "MP5": 0.04,
+        "SpellDamage": 1.0,
+        "FrostDamage": 1.0
+       },
+       "pseudo": {},
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          120.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          12
+         ],
+         "kind": "SpellHitPercent"
+        }
+       },
+       "derivation": "Rule F1: median of WoWSims simulated caster weights (Balance, Elemental, Shadow) for each stat; main school per Wowhead; hit cap 12% per Wowhead. Wowhead: hit to 11-12% from gear (talents give 5-6%) > crit > spell damage. Using 12%.",
+       "refs": [
+        "https://www.wowhead.com/forever/guide/classes/mage/frost/stat-priority-pve-dps",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/druid/balance/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/shaman/elemental/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/priest/dps/presets.ts"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Warlock",
+   "specs": [
+    {
+     "key": "warlock/affliction",
+     "name": "Affliction",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "fallback:warlock/affliction/stat-priority-pve-dps",
+       "name": "Fallback (caster)",
+       "source": "fallback",
+       "stats": {
+        "Intellect": 0.23,
+        "Spirit": 0.02,
+        "SpellPiercing": 2.15,
+        "HitRating": 1.18,
+        "CritRating": 0.72,
+        "HasteRating": 1,
+        "MP5": 0.04,
+        "SpellDamage": 1.0,
+        "ShadowDamage": 1.0
+       },
+       "pseudo": {},
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          120.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          12
+         ],
+         "kind": "SpellHitPercent"
+        }
+       },
+       "derivation": "Rule F1: median of WoWSims simulated caster weights (Balance, Elemental, Shadow) for each stat; main school per Wowhead; hit cap 12% per Wowhead. Wowhead: spell/shadow damage > crit > hit to 12% from gear with 5/5 Suppression.",
+       "refs": [
+        "https://www.wowhead.com/forever/guide/classes/warlock/affliction/stat-priority-pve-dps",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/druid/balance/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/shaman/elemental/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/priest/dps/presets.ts"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "warlock/demonology",
+     "name": "Demonology",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "fallback:warlock/demonology/stat-priority-pve-dps",
+       "name": "Fallback (caster)",
+       "source": "fallback",
+       "stats": {
+        "Intellect": 0.23,
+        "Spirit": 0.02,
+        "SpellPiercing": 2.15,
+        "HitRating": 1.18,
+        "CritRating": 0.72,
+        "HasteRating": 1,
+        "MP5": 0.04,
+        "SpellDamage": 1.0,
+        "ShadowDamage": 0.5,
+        "FireDamage": 0.5
+       },
+       "pseudo": {},
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          170.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          17
+         ],
+         "kind": "SpellHitPercent"
+        }
+       },
+       "derivation": "Rule F1: median of WoWSims simulated caster weights (Balance, Elemental, Shadow) for each stat; main school per Wowhead; hit cap 17% per Wowhead. Wowhead: spell power plus matching fire OR shadow damage, so each school gets 0.5; hit to 17%.",
+       "refs": [
+        "https://www.wowhead.com/forever/guide/classes/warlock/demonology/stat-priority-pve-dps",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/druid/balance/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/shaman/elemental/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/priest/dps/presets.ts"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "warlock/destruction",
+     "name": "Destruction",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "fallback:warlock/destruction/stat-priority-pve-dps",
+       "name": "Fallback (caster)",
+       "source": "fallback",
+       "stats": {
+        "Intellect": 0.23,
+        "Spirit": 0.02,
+        "SpellPiercing": 2.15,
+        "HitRating": 1.18,
+        "CritRating": 0.72,
+        "HasteRating": 1,
+        "MP5": 0.04,
+        "SpellDamage": 1.0,
+        "FireDamage": 1.0
+       },
+       "pseudo": {},
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          120.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          12
+         ],
+         "kind": "SpellHitPercent"
+        }
+       },
+       "derivation": "Rule F1: median of WoWSims simulated caster weights (Balance, Elemental, Shadow) for each stat; main school per Wowhead; hit cap 12% per Wowhead. Wowhead: spell/fire damage > hit to 12% > crit.",
+       "refs": [
+        "https://www.wowhead.com/forever/guide/classes/warlock/destruction/stat-priority-pve-dps",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/druid/balance/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/shaman/elemental/presets.ts",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/priest/dps/presets.ts"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Druid",
+   "specs": [
+    {
+     "key": "druid/balance",
+     "name": "Balance",
+     "role": "dps",
+     "weightSets": [
+      {
+       "id": "druid/balance:Pre-BiS",
+       "name": "Pre-BiS",
+       "source": "sim",
+       "file": "ui/specs/druid/balance/presets.ts",
+       "line": 24,
+       "comment": "Measured with the sim's stat weights on the default build.",
+       "stats": {
+        "Intellect": 0.23,
+        "Spirit": 0.02,
+        "SpellDamage": 1,
+        "ArcaneDamage": 0.62,
+        "NatureDamage": 0.38,
+        "HitRating": 1.15,
+        "CritRating": 0.72,
+        "HasteRating": 1,
+        "MP5": 0.08
+       },
+       "pseudo": {},
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          170.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          17.0
+         ],
+         "kind": "SpellHitPercent"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "druid/feral",
+     "name": "Feral",
+     "role": "dps/tank",
+     "weightSets": [
+      {
+       "id": "druid/feralcat:Cat",
+       "name": "Cat (damage)",
+       "source": "sim",
+       "file": "ui/specs/druid/feral_ep.ts",
+       "line": 8,
+       "comment": "Four races, 180s \u00b15s. Both roles use their Hybrid gear and talents. Hit uses 7\u20138% and expertise uses 5.5\u20136.5%. Rating weights are per point. Bear adds 0.6809523132780807 times TMI reduction and 0.021943136856483227 times physical EHP in DPS-equivalent units. HP5 adds no EHP, so its Bear weight is Defense's times their TMI ratio in TestDefaultEp.",
+       "stats": {
+        "Strength": 0.597743,
+        "Agility": 0.677398,
+        "Intellect": 0.051208,
+        "Spirit": 0.021392,
+        "AttackPower": 0.244841,
+        "HitRating": 0.575068,
+        "CritRating": 0.530293,
+        "HasteRating": 0.207052,
+        "ArmorPenetration": 0.082569,
+        "ExpertiseRating": 0.549838,
+        "MP5": 0.071724,
+        "PhysicalDamage": 1.883988
+       },
+       "pseudo": {
+        "MainHandDps": 2.16845
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "MeleeHitPercent"
+        },
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        }
+       }
+      },
+      {
+       "id": "druid/feralbear:Bear",
+       "name": "Bear (tank)",
+       "source": "sim",
+       "file": "ui/specs/druid/feralbear/ep.ts",
+       "line": 12,
+       "comment": "2,048 matched pulls per stat step and race at 7,640 base boss damage and 985 healing per second. Hit is measured from 7% to 8%. Expertise uses 5.5% to 6.5%, up to the boss dodge cap. Strength gives 2.2 AP with Kings. Item armor scales by 4.6 in Dire Bear Form.",
+       "stats": {
+        "Strength": 0.459347,
+        "Agility": 0.439837,
+        "Stamina": 1.110559,
+        "AttackPower": 0.208794,
+        "HitRating": 0.733454,
+        "CritRating": 0.345006,
+        "HasteRating": 0.14917,
+        "ArmorPenetration": 0.073036,
+        "ExpertiseRating": 2.149009,
+        "DefenseRating": 1.870627,
+        "DodgeRating": 0.222519,
+        "Armor": 0.202107,
+        "BonusArmor": 0.202107,
+        "Health": 0.052131,
+        "PhysicalDamage": 1.046865,
+        "ArmorNoMods": 0.043936,
+        "Intellect": 0.000966,
+        "HP5": 0.052395
+       },
+       "pseudo": {
+        "MainHandDps": 2.923117
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "MeleeHitPercent"
+        },
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        }
+       }
+      },
+      {
+       "id": "druid/feral:Hybrid",
+       "name": "Hybrid (cat + bear)",
+       "source": "sim",
+       "file": "ui/specs/druid/feral_ep.ts",
+       "line": 28,
+       "comment": "HybridEp = CatEp x 0.5 + HybridBearEp x 0.5 (as defined in feral_ep.ts).",
+       "stats": {
+        "ArmorNoMods": 0.021948,
+        "HP5": 0.0048,
+        "Health": 0.03926,
+        "ArmorPenetration": 0.079756,
+        "DefenseRating": 0.22255,
+        "Armor": 0.101115,
+        "MP5": 0.035862,
+        "Spirit": 0.010696,
+        "HitRating": 0.670512,
+        "BonusArmor": 0.101115,
+        "HasteRating": 0.245023,
+        "ExpertiseRating": 1.020357,
+        "AttackPower": 0.218294,
+        "Intellect": 0.025999,
+        "Agility": 0.509775,
+        "Stamina": 0.509776,
+        "CritRating": 0.42858,
+        "DodgeRating": 0.0,
+        "Strength": 0.509775,
+        "PhysicalDamage": 1.534836
+       },
+       "pseudo": {
+        "MainHandDps": 2.426453
+       },
+       "caps": {
+        "HitRating": {
+         "breaks": [
+          80.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          8.0
+         ],
+         "kind": "MeleeHitPercent"
+        },
+        "ExpertiseRating": {
+         "breaks": [
+          65.0
+         ],
+         "post": [
+          0.0
+         ],
+         "pct": [
+          6.5
+         ],
+         "kind": "ExpertisePercent"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "druid/restoration",
+     "name": "Restoration",
+     "role": "healer",
+     "weightSets": [
+      {
+       "id": "fallback:druid/restoration/stat-priority-pve-healer",
+       "name": "Fallback (healer)",
+       "source": "fallback",
+       "stats": {
+        "HealingPower": 1.0,
+        "Spirit": 0.4475,
+        "CritRating": 0.4275,
+        "HasteRating": 0.3075,
+        "MP5": 0.2625,
+        "Intellect": 0.2
+       },
+       "pseudo": {},
+       "caps": {},
+       "derivation": "Rule F2: Healing Power = 1; other stats use the average WoWSims Priest healer preset magnitudes [0.4475, 0.4275, 0.3075, 0.2625, 0.2] re-ordered by Wowhead's priority (Spirit > CritRating > HasteRating > MP5 > Intellect). Wowhead ranks Spirit above healing; we keep Healing Power at 1 as the reference and give Spirit the top remaining value.",
+       "refs": [
+        "https://www.wowhead.com/forever/guide/classes/druid/restoration/stat-priority-pve-healer",
+        "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/ui/specs/priest/healer/presets.ts"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

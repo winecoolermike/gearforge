@@ -1,5 +1,6 @@
 // GearForge scoring engine. Plain ES module, no dependencies.
-// Stat weights, items and set bonuses come from WoWSims Forever (MIT) via tools/extract_wowsims.py.
+// Stat weights, items and set bonuses come from WoWSims Forever (MIT) via tools/extract_wowsims.py and tools/build_specs.py.
+// Specs without WoWSims weights use documented fallback weights (source 'fallback'); see RESEARCH.md.
 
 export const SLOTS = ['HEAD','NECK','SHOULDER','BACK','CHEST','WRIST','HANDS','WAIST','LEGS','FEET','FINGER_1','FINGER_2','TRINKET_1','TRINKET_2','MAIN_HAND','OFF_HAND','RANGED'];
 export const SLOT_LABEL = {HEAD:'Head',NECK:'Neck',SHOULDER:'Shoulders',BACK:'Back',CHEST:'Chest',WRIST:'Wrists',HANDS:'Hands',WAIST:'Waist',LEGS:'Legs',FEET:'Feet',FINGER_1:'Ring 1',FINGER_2:'Ring 2',TRINKET_1:'Trinket 1',TRINKET_2:'Trinket 2',MAIN_HAND:'Main hand',OFF_HAND:'Off hand',RANGED:'Ranged / relic'};
@@ -11,47 +12,67 @@ const TYPE_GROUP = {1:'HEAD',2:'NECK',3:'SHOULDER',4:'BACK',5:'CHEST',6:'WRIST',
 const W = {AXE:1,DAGGER:2,FIST:3,MACE:4,OFFHAND:5,POLEARM:6,SHIELD:7,STAFF:8,SWORD:9};
 const H = {MAIN:1,ONE:2,OFF:3,TWO:4};
 const R = {BOW:1,XBOW:2,GUN:3,THROWN:4,WAND:5,IDOL:6,LIBRAM:7,TOTEM:8,SIGIL:9};
-// Class proficiencies. ASSUMPTION: Classic-era rules (mail/plate at level 40). Not yet confirmed for WoW Forever.
+// Class proficiencies for WoW Forever (see RESEARCH.md): mail/plate at level 40 (azeroth.wiki Forever armor guide),
+// weapons per the Forever client skill table (METAMMO) + Blizzard class deep dives (rogue 1H axes; shaman 2H axes/maces baseline,
+// shaman dual wield removed).
 export const CLASSES = {
   1:{name:'Warrior',armor:[1,2,3],armor40:4,one:[W.AXE,W.MACE,W.SWORD,W.DAGGER,W.FIST],two:[W.AXE,W.MACE,W.SWORD,W.POLEARM,W.STAFF],shield:1,frill:0,dw:1,ranged:[R.BOW,R.XBOW,R.GUN,R.THROWN]},
   2:{name:'Paladin',armor:[1,2,3],armor40:4,one:[W.AXE,W.MACE,W.SWORD],two:[W.AXE,W.MACE,W.SWORD,W.POLEARM],shield:1,frill:0,dw:0,ranged:[R.LIBRAM]},
   3:{name:'Hunter',armor:[1,2],armor40:3,one:[W.AXE,W.SWORD,W.DAGGER,W.FIST],two:[W.AXE,W.SWORD,W.POLEARM,W.STAFF],shield:0,frill:0,dw:1,ranged:[R.BOW,R.XBOW,R.GUN,R.THROWN]},
-  4:{name:'Rogue',armor:[1,2],one:[W.DAGGER,W.SWORD,W.MACE,W.FIST],two:[],shield:0,frill:0,dw:1,ranged:[R.BOW,R.XBOW,R.GUN,R.THROWN]},
+  4:{name:'Rogue',armor:[1,2],one:[W.DAGGER,W.SWORD,W.MACE,W.FIST,W.AXE],two:[],shield:0,frill:0,dw:1,ranged:[R.BOW,R.XBOW,R.GUN,R.THROWN]},
   5:{name:'Priest',armor:[1],one:[W.MACE,W.DAGGER],two:[W.STAFF],shield:0,frill:1,dw:0,ranged:[R.WAND]},
   7:{name:'Shaman',armor:[1,2],armor40:3,one:[W.AXE,W.MACE,W.DAGGER,W.FIST],two:[W.AXE,W.MACE,W.STAFF],shield:1,frill:1,dw:0,ranged:[R.TOTEM]},
   8:{name:'Mage',armor:[1],one:[W.SWORD,W.DAGGER],two:[W.STAFF],shield:0,frill:1,dw:0,ranged:[R.WAND]},
   9:{name:'Warlock',armor:[1],one:[W.SWORD,W.DAGGER],two:[W.STAFF],shield:0,frill:1,dw:0,ranged:[R.WAND]},
-  11:{name:'Druid',armor:[1,2],one:[W.MACE,W.DAGGER,W.FIST],two:[W.MACE,W.STAFF],shield:0,frill:1,dw:0,ranged:[R.IDOL]},
+  11:{name:'Druid',armor:[1,2],one:[W.MACE,W.DAGGER,W.FIST],two:[W.MACE,W.STAFF,W.POLEARM],shield:0,frill:1,dw:0,ranged:[R.IDOL]},
 };
 export const CLASS_KEY = {1:'warrior',2:'paladin',3:'hunter',4:'rogue',5:'priest',7:'shaman',8:'mage',9:'warlock',11:'druid'};
 
-// Hit caps stated in the WoWSims presets comments (rating; 10 rating = 1% per ui/sim/constants/mechanics.ts).
-// null = WoWSims states no cap for this spec, so hit is not capped (flagged in the UI).
-export const HIT_CAP_PCT = {'shaman/elemental':17,'shaman/enhancement':8,'hunter/dps':8,'paladin/retribution':8,'warrior/dps':8};
 
 export const STAT_LABEL = {Strength:'Strength',Agility:'Agility',Stamina:'Stamina',Intellect:'Intellect',Spirit:'Spirit',HealingPower:'healing power',SpellDamage:'spell damage',ArcaneDamage:'arcane damage',FireDamage:'fire damage',FrostDamage:'frost damage',HolyDamage:'holy damage',NatureDamage:'nature damage',ShadowDamage:'shadow damage',SpellPiercing:'spell penetration',AttackPower:'attack power',RangedAttackPower:'ranged attack power',HitRating:'hit',CritRating:'crit',HasteRating:'haste',ArmorPenetration:'armor penetration',ExpertiseRating:'expertise',MP5:'mana every 5 sec',Armor:'armor',DefenseRating:'defense',PhysicalDamage:'weapon damage'};
 
+// Value of a capped stat: full weight below the first break, then each post-cap EP per point (WoWSims softCapBreakpoints).
+function capped(v, w, cap) {
+  let ep = 0, prev = 0, rate = w;
+  for (let i = 0; i < cap.breaks.length; i++) {
+    const b = cap.breaks[i];
+    if (v <= b) return ep + (v - prev) * rate;
+    ep += (b - prev) * rate; prev = b; rate = cap.post[i] ?? 0;
+  }
+  return ep + (v - prev) * rate;
+}
+
+// Items in the WoWSims database that players cannot get (never added to the game). Kept short and documented.
+// 17142 Shard of the Defiler: an unreleased legendary sword with no drop source.
+export const UNOBTAINABLE = new Set([17142]);
+
 export class Engine {
-  constructor({items, weights, sets, meta}) {
+  constructor({items, specs, races, sets, meta}) {
     this.items = new Map(items.map(i => [i.id, i]));
-    this.all = items; this.weights = weights; this.sets = sets; this.meta = meta;
+    this.all = items; this.specs = specs; this.races = races.races; this.sets = sets; this.meta = meta;
     this.HIT = meta.mechanics.HIT_RATING_PER_HIT_PERCENT;
+    this.specByKey = {}; for (const c of specs.classes) for (const sp of c.specs) this.specByKey[sp.key] = {...sp, classId: c.id};
   }
-  specList(classId) {
-    const k = CLASS_KEY[classId];
-    return Object.entries(this.weights).filter(([key]) => key.startsWith(k + '/')).map(([key, v]) => ({key, ...v}));
+  classList() { return this.specs.classes; }
+  specList(classId) { return this.specs.classes.find(c => c.id === classId)?.specs || []; }
+  race(key) {
+    const norm = v => String(v || '').toLowerCase().replace(/[^a-z]/g, '');
+    const k = norm(key);
+    return this.races.find(r => r.key === key) || this.races.find(r => norm(r.key) === k || norm(r.name) === k)
+      || (k.length >= 4 ? this.races.find(r => k.startsWith(norm(r.key)) || norm(r.name).startsWith(k)) : undefined);
   }
-  // Returns {stats, pseudo, source, placeholder, presetName, file, line, capRating}
-  profile(specKey, presetIdx = 0) {
-    const w = this.weights[specKey];
-    const capPct = HIT_CAP_PCT[specKey] ?? null;
-    if (w && w.presets.length) {
-      const p = w.presets[Math.min(presetIdx, w.presets.length - 1)];
-      return {stats: p.stats, pseudo: p.pseudo || {}, placeholder: false, presetName: p.name, file: w.file, line: p.line, comment: p.comment, capRating: capPct == null ? null : capPct * this.HIT};
-    }
-    // PLACEHOLDER: WoWSims has no weights for this spec. Rank by healing power only, clearly labelled.
-    return {stats: {HealingPower: 1}, pseudo: {}, placeholder: true, presetName: 'Placeholder: healing power only', file: w?.file, capRating: null};
+  racesFor(faction, classId) { return this.races.filter(r => (!faction || r.faction === faction) && (!classId || r.classes.includes(classId))); }
+  // Weight profile for a spec + weight set + race. Race multipliers scale the weights; race base stats are added to totals.
+  profile(specKey, setIdx = 0, raceKey = null) {
+    const sp = this.specByKey[specKey];
+    const ws = sp.weightSets[Math.min(setIdx, sp.weightSets.length - 1)];
+    const race = raceKey ? this.race(raceKey) : null;
+    const stats = {...ws.stats};
+    for (const [k, m] of Object.entries(race?.effects?.statMult || {})) if (stats[k]) stats[k] = stats[k] * m;
+    return {stats, pseudo: ws.pseudo || {}, caps: ws.caps || {}, source: ws.source, presetName: ws.name, file: ws.file, line: ws.line,
+      comment: ws.comment, derivation: ws.derivation, refs: ws.refs || [], base: race?.effects?.base || {}, race, spec: sp};
   }
+  capFirst(prof, stat) { const c = prof.caps[stat]; return c ? c.breaks[0] : null; }
 
   // ---------- usability / availability ----------
   usable(item, ctx) {
@@ -76,6 +97,7 @@ export class Engine {
     return true;
   }
   reachable(item, ctx) {
+    if (UNOBTAINABLE.has(item.id)) return false;
     // Faction: skip items whose every source is locked to the other faction.
     if (ctx.faction && item.src?.length && item.src.every(s => s.f && s.f !== ctx.faction)) return false;
     if (item.rl > 1) return item.rl <= ctx.level;
@@ -136,10 +158,11 @@ export class Engine {
   }
   score(gear, prof) {
     const t = this.setTotals(gear, prof); const w = prof.stats; let ep = 0;
+    for (const [k, v] of Object.entries(prof.base || {})) t.stats[k] = (t.stats[k] || 0) + v;
     for (const [k, v] of Object.entries(t.stats)) {
       if (!w[k]) continue;
-      if (k === 'HitRating' && prof.capRating != null) ep += w[k] * Math.min(v, prof.capRating);
-      else ep += w[k] * v;
+      const cap = prof.caps[k];
+      ep += cap ? capped(v, w[k], cap) : w[k] * v;
     }
     ep += (prof.pseudo.MainHandDps || 0) * t.mh + (prof.pseudo.OffHandDps || 0) * t.oh + (prof.pseudo.RangedDps || 0) * t.rg;
     return {ep, totals: t};
@@ -220,7 +243,7 @@ export class Engine {
     picks.sort((a, b) => b.gainToday - a.gainToday);
     for (const p of picks) p.reason = this.reason(gear, p, prof, base);
     const planScore = this.score(plan, prof).ep;
-    return {base, rankings, picks, plan, planGainPct: (planScore - base.ep) / denom};
+    return {base, rankings, picks, plan, planEp: planScore, planGainPct: (planScore - base.ep) / denom};
   }
 
   // Plain-language reason for a pick.
@@ -238,11 +261,13 @@ export class Engine {
       if (gains.length) parts.push('Gives ' + gains.join(', ') + ' over your ' + old.n + '.');
       if (losses.length) parts.push('You give up ' + losses.join(', ') + ', which is worth less to you.');
     }
-    if (diff.HitRating > 0 && prof.capRating != null) {
-      const curHit = base.totals.stats.HitRating || 0;
-      if (curHit >= prof.capRating) parts.push('Its hit does nothing for you: you are already at the ' + (prof.capRating / this.HIT) + '% cap.');
-      else if (curHit + diff.HitRating > prof.capRating) parts.push('Its hit only partly counts: it takes you past the ' + (prof.capRating / this.HIT) + '% cap.');
-      else parts.push('You are under the ' + (prof.capRating / this.HIT) + '% hit cap, so all of its hit counts.');
+    for (const [st, label] of [['HitRating', 'hit'], ['ExpertiseRating', 'expertise']]) {
+      const c = prof.caps[st]; if (!(diff[st] > 0) || !c) continue;
+      const cur = base.totals.stats[st] || 0, capR = c.breaks[0], pctTxt = (capR / 10) + '%';
+      const after = c.post[0] ? 'worth less' : 'wasted';
+      if (cur >= capR) parts.push('Its ' + label + ' is ' + after + ': you are already at the ' + pctTxt + ' cap' + (prof.race?.effects?.base?.[st] ? ' (your race counts toward it)' : '') + '.');
+      else if (cur + diff[st] > capR) parts.push('Its ' + label + ' only partly counts: it takes you past the ' + pctTxt + ' cap.');
+      else parts.push('You are under the ' + pctTxt + ' ' + label + ' cap, so all of its ' + label + ' counts.');
     }
     const dpsW = p.slot === 'MAIN_HAND' ? prof.pseudo.MainHandDps : p.slot === 'OFF_HAND' ? prof.pseudo.OffHandDps : p.slot === 'RANGED' ? prof.pseudo.RangedDps : 0;
     if (dpsW && it.dps) parts.push('Weapon damage per second goes ' + (old?.dps ? 'from ' + old.dps.toFixed(1) + ' to ' : 'to ') + it.dps.toFixed(1) + ', which matters a lot for your spec.');

@@ -1,0 +1,404 @@
+{
+ "sources": [
+  "https://news.blizzard.com/en-us/article/24304075/create-the-hero-you-want-to-be-in-world-of-warcraft-forever",
+  "https://www.wowhead.com/forever/guide/new-race-class-combinations",
+  "https://github.com/wowsims/forever/blob/6726d837a98660485be43d50876b278724174d9f/sim/core/racials.go"
+ ],
+ "races": [
+  {
+   "key": "human",
+   "name": "Human",
+   "blizzardId": 1,
+   "faction": 1,
+   "classes": [
+    3,
+    8,
+    2,
+    5,
+    4,
+    9,
+    1
+   ],
+   "racials": [
+    {
+     "name": "The Human Spirit",
+     "text": "Spirit increased by 10%.",
+     "scoring": "modeled",
+     "how": "Spirit on items counts 10% more."
+    },
+    {
+     "name": "Ruthless",
+     "text": "Spell and ability critical chance +1%.",
+     "scoring": "shown",
+     "how": "Added to your totals; it is the same with every item, so rankings do not change."
+    },
+    {
+     "name": "Will to Survive",
+     "text": "Removes stun effects. 3 min CD.",
+     "scoring": "info"
+    },
+    {
+     "name": "Perception",
+     "text": "Detect stealthed enemies for 20 sec.",
+     "scoring": "info"
+    }
+   ],
+   "effects": {
+    "statMult": {
+     "Spirit": 1.1
+    },
+    "base": {
+     "CritRating": 14.0
+    }
+   }
+  },
+  {
+   "key": "dwarf",
+   "name": "Dwarf",
+   "blizzardId": 3,
+   "faction": 1,
+   "classes": [
+    3,
+    2,
+    5,
+    4,
+    7,
+    1
+   ],
+   "racials": [
+    {
+     "name": "Artisan's Precision",
+     "text": "Hit chance with spells and attacks +1%.",
+     "scoring": "modeled",
+     "how": "Counts as 1% hit toward your cap, so you need 1% less hit from gear."
+    },
+    {
+     "name": "Big Game Hunter",
+     "text": "Damage vs Beasts +5%.",
+     "scoring": "info"
+    },
+    {
+     "name": "Stoneform",
+     "text": "Removes bleeds, poisons, diseases; -10% physical damage taken for 8 sec.",
+     "scoring": "info"
+    },
+    {
+     "name": "Find Treasure",
+     "text": "Track treasure.",
+     "scoring": "info"
+    }
+   ],
+   "effects": {
+    "base": {
+     "HitRating": 10.0
+    }
+   }
+  },
+  {
+   "key": "nightelf",
+   "name": "Night Elf",
+   "blizzardId": 4,
+   "faction": 1,
+   "classes": [
+    11,
+    3,
+    5,
+    4,
+    1
+   ],
+   "racials": [
+    {
+     "name": "Quickness",
+     "text": "Dodge +1%, movement speed +2% (same with every item, so no ranking change).",
+     "scoring": "info"
+    },
+    {
+     "name": "Elune's Light",
+     "text": "Critical chance +10% for 15 sec.",
+     "scoring": "info"
+    },
+    {
+     "name": "Shadowmeld",
+     "text": "Slip into the shadows.",
+     "scoring": "info"
+    },
+    {
+     "name": "Wisp Spirit",
+     "text": "Faster as a wisp when dead.",
+     "scoring": "info"
+    }
+   ],
+   "effects": {}
+  },
+  {
+   "key": "gnome",
+   "name": "Gnome",
+   "blizzardId": 7,
+   "faction": 1,
+   "classes": [
+    8,
+    5,
+    4,
+    9,
+    1
+   ],
+   "racials": [
+    {
+     "name": "Expansive Mind",
+     "text": "Max mana +5% (priest, mage, warlock) or max rage/energy +5%. GearForge weights do not value mana directly, so not scored.",
+     "scoring": "info"
+    },
+    {
+     "name": "Eureka!",
+     "text": "Reduced cost and +10% damage for 8 sec.",
+     "scoring": "info"
+    },
+    {
+     "name": "Escape Artist",
+     "text": "Escape roots and snares.",
+     "scoring": "info"
+    },
+    {
+     "name": "Engineering Specialization",
+     "text": "More reliable engineering devices.",
+     "scoring": "info"
+    }
+   ],
+   "effects": {}
+  },
+  {
+   "key": "highorder",
+   "name": "High Order Skyborne",
+   "blizzardId": 95,
+   "faction": 1,
+   "classes": [
+    11,
+    3,
+    8,
+    4,
+    1
+   ],
+   "racials": [
+    {
+     "name": "Wind Blessed",
+     "text": "Melee, ranged and casting haste +2% (same with every item, so no ranking change).",
+     "scoring": "info"
+    },
+    {
+     "name": "Elemental Insight",
+     "text": "Damage vs Elementals +5%.",
+     "scoring": "info"
+    },
+    {
+     "name": "Read Leyline",
+     "text": "Health and mana regeneration +50% for 15 sec (100% when Attuned).",
+     "scoring": "info"
+    },
+    {
+     "name": "Walk on Air",
+     "text": "Glide for 10 sec.",
+     "scoring": "info"
+    }
+   ],
+   "effects": {}
+  },
+  {
+   "key": "orc",
+   "name": "Orc",
+   "blizzardId": 2,
+   "faction": 2,
+   "classes": [
+    3,
+    8,
+    4,
+    7,
+    9,
+    1
+   ],
+   "racials": [
+    {
+     "name": "Blood Fury",
+     "text": "Attack power and spell power +10% for 15 sec, 2 min CD.",
+     "scoring": "modeled",
+     "how": "Estimate: 15 s of every 120 s, so attack power, spell damage and healing power count about 1.25% more."
+    },
+    {
+     "name": "Command",
+     "text": "Pet damage +5%.",
+     "scoring": "info"
+    },
+    {
+     "name": "Shatter Curse",
+     "text": "Curse immunity, -5% magic damage taken for 8 sec.",
+     "scoring": "info"
+    },
+    {
+     "name": "Hardiness",
+     "text": "Stun duration -20%.",
+     "scoring": "info"
+    }
+   ],
+   "effects": {
+    "statMult": {
+     "AttackPower": 1.0125,
+     "RangedAttackPower": 1.0125,
+     "SpellDamage": 1.0125,
+     "ArcaneDamage": 1.0125,
+     "FireDamage": 1.0125,
+     "FrostDamage": 1.0125,
+     "HolyDamage": 1.0125,
+     "NatureDamage": 1.0125,
+     "ShadowDamage": 1.0125,
+     "HealingPower": 1.0125
+    }
+   }
+  },
+  {
+   "key": "undead",
+   "name": "Undead",
+   "blizzardId": 5,
+   "faction": 2,
+   "classes": [
+    8,
+    2,
+    5,
+    4,
+    9,
+    1
+   ],
+   "racials": [
+    {
+     "name": "Touch of the Grave",
+     "text": "Chance to drain health on hit.",
+     "scoring": "info"
+    },
+    {
+     "name": "Will of the Forsaken",
+     "text": "Removes charm, fear and sleep.",
+     "scoring": "info"
+    },
+    {
+     "name": "Cannibalize",
+     "text": "Regenerate from corpses.",
+     "scoring": "info"
+    },
+    {
+     "name": "Underwater Breathing",
+     "text": "Breath lasts 300% longer.",
+     "scoring": "info"
+    }
+   ],
+   "effects": {}
+  },
+  {
+   "key": "tauren",
+   "name": "Tauren",
+   "blizzardId": 6,
+   "faction": 2,
+   "classes": [
+    11,
+    3,
+    7,
+    1
+   ],
+   "racials": [
+    {
+     "name": "Endurance",
+     "text": "Total health +5%.",
+     "scoring": "modeled",
+     "how": "Stamina and health on items count 5% more (matters for tank weights)."
+    },
+    {
+     "name": "War Stomp",
+     "text": "Stun up to 5 enemies for 2 sec.",
+     "scoring": "info"
+    },
+    {
+     "name": "Plainsrunning",
+     "text": "Movement speed builds while moving.",
+     "scoring": "info"
+    },
+    {
+     "name": "Cultivation",
+     "text": "Gather bonus herbs.",
+     "scoring": "info"
+    }
+   ],
+   "effects": {
+    "statMult": {
+     "Stamina": 1.05,
+     "Health": 1.05
+    }
+   }
+  },
+  {
+   "key": "troll",
+   "name": "Troll",
+   "blizzardId": 8,
+   "faction": 2,
+   "classes": [
+    3,
+    8,
+    5,
+    4,
+    7,
+    9,
+    1
+   ],
+   "racials": [
+    {
+     "name": "Berserking",
+     "text": "Attack and casting speed +10% for 15 sec (same with every item, so no ranking change).",
+     "scoring": "info"
+    },
+    {
+     "name": "Beast Slaying",
+     "text": "Damage vs Beasts +5%.",
+     "scoring": "info"
+    },
+    {
+     "name": "Regeneration",
+     "text": "Health regeneration +20%, part continues in combat.",
+     "scoring": "info"
+    }
+   ],
+   "effects": {}
+  },
+  {
+   "key": "windshaper",
+   "name": "Windshaper Skyborne",
+   "blizzardId": 96,
+   "faction": 2,
+   "classes": [
+    11,
+    3,
+    4,
+    7,
+    1
+   ],
+   "racials": [
+    {
+     "name": "Wind Blessed",
+     "text": "Melee, ranged and casting haste +2% (same with every item, so no ranking change).",
+     "scoring": "info"
+    },
+    {
+     "name": "Elemental Insight",
+     "text": "Damage vs Elementals +5%.",
+     "scoring": "info"
+    },
+    {
+     "name": "Skysight",
+     "text": "Movement speed +15% (30% when Charged).",
+     "scoring": "info"
+    },
+    {
+     "name": "Walk on Air",
+     "text": "Glide for 10 sec.",
+     "scoring": "info"
+    }
+   ],
+   "effects": {}
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 The GearForge source code (site, worker, tools) is released under the MIT License (see LICENSE).
 
 ## Derived game data — WoWSims Forever (MIT)
-The files in site/data/items.json, weights.json, sets.json and meta.json are derived from
+The files in site/data/items.json, specs.json, races.json, sets.json and meta.json are derived from
 WoWSims Forever: https://github.com/wowsims/forever (commit recorded in site/data/meta.json),
 extracted by tools/extract_wowsims.py. They are used and redistributed under the MIT License:
 
@@ -31,7 +31,9 @@ extracted by tools/extract_wowsims.py. They are used and redistributed under the
     SOFTWARE.
 
 Data used: assets/database/db.json, ui/specs/*/*/presets.ts, sim/common/forever/item_sets_auto_gen.go,
-ui/sim/constants/mechanics.ts.
+ui/sim/constants/mechanics.ts, ui/specs/*/*/spec.ts (caps), ui/specs/druid/*/ep.ts, sim/core/racials.go.
+Fallback weights for specs WoWSims does not simulate are GearForge's own derivation (see RESEARCH.md section 6),
+using stat order from Wowhead's WoW: Forever stat-priority guides; they are labelled "not simulated" on the site.
 
 ## Blizzard Entertainment
 World of Warcraft, World of Warcraft: Forever and Blizzard Entertainment are trademarks or

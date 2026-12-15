@@ -30,7 +30,7 @@ for slot, iid in GEAR:
     eq.append(e)
 mock = {'_sample': 'SAMPLE DATA - invented character, real WoWSims Forever item IDs. Not a real player.',
   'profile': {'name':'Sample','surname':'Stormcaller','level':21,'faction':{'type':'ALLIANCE','name':'Alliance'},
-              'character_class':{'id':7,'name':'Shaman'},'ruleset':{'id':2,'name':'Normal'},'race':None},
+              'character_class':{'id':7,'name':'Shaman'},'ruleset':{'id':2,'name':'Normal'},'race':{'id':3,'name':'Dwarf'}},
   'equipment': {'character':{'name':'Sample'},'equipped_items':eq}}
 json.dump(mock, open(os.path.join(ROOT,'site','data','mock-character.json'),'w'), indent=1)
 print('mainhand', mh, items[mh]['n'], items[mh]['rl'], '| shield', sh, items[sh]['n'], items[sh]['rl'])

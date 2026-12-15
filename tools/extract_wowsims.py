@@ -6,7 +6,7 @@ Inputs (downloaded raw from https://github.com/wowsims/forever, commit recorded 
   research/presets/*.ts             <- ui/specs/<class>/<spec>/presets.ts  (EP / stat weights)
   research/item_sets_auto_gen.go    <- sim/common/forever/item_sets_auto_gen.go (parsed set bonuses)
   research/mechanics.ts             <- ui/sim/constants/mechanics.ts (rating conversions)
-Outputs: site/data/items.json, weights.json, sets.json, meta.json
+Outputs: site/data/items.json, sets.json, meta.json (weights: see tools/build_specs.py)
 Nothing here is invented: every number is copied from those files. Fields we could not parse are left out
 and flagged in the output (e.g. "valued": false on a set bonus).
 """
@@ -151,7 +151,7 @@ for i in db['items']:
     items.append(o)
 
 json.dump(items, open(os.path.join(OUT,'items.json'),'w'), separators=(',',':'))
-json.dump(weights, open(os.path.join(OUT,'weights.json'),'w'), indent=1)
+json.dump(weights, open(os.path.join(R,'weights_raw.json'),'w'), indent=1)  # superseded by tools/build_specs.py (site/data/specs.json)
 json.dump(sets, open(os.path.join(OUT,'sets.json'),'w'), separators=(',',':'))
 commit = open(os.path.join(R,'commit.txt')).read().split()
 meta = {'source':'https://github.com/wowsims/forever','license':'MIT','commit':commit[0],'commitDate':commit[1],

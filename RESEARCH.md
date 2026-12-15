@@ -69,3 +69,122 @@ Blizzard has **not documented** a Forever API. Two independent community sources
 
 ## 5. Reference site (functional reference only)
 https://nohitjerome.com/wow-forever/tools/upgrades/ — read for the feature list only (name+surname lookup, hit-capped scoring, set bonuses by pieces, proc/weapon values, upgrade list with reasons, slot tiers, soft-reserve, AH prices, next-5-levels). It sims every proc/set bonus with WoWSims itself; GearForge phase 1 uses WoWSims' published weights instead. No code, text or branding copied.
+
+
+## 6. All classes, specs and races (task 3, researched Dec 15, 2026)
+
+Rule followed: do not assume Classic rules hold in Forever; every rule below has a Forever-specific source.
+
+### 6.1 Classes and specs
+Forever has the 9 Classic classes and 27 specs (Wowhead Forever class guides index:
+https://www.wowhead.com/forever/guide/classes/ ).
+
+### 6.2 Races and race/class combinations (incl. Skyborne)
+Source of truth: Blizzard, "Create the Hero You Want to Be in World of Warcraft: Forever"
+https://news.blizzard.com/en-us/article/24304075/create-the-hero-you-want-to-be-in-world-of-warcraft-forever
+and "Meet the New Skyborne" https://news.blizzard.com/en-us/article/24302071/wow-forever-meet-the-new-skyborne .
+Cross-checked with Wowhead "All Racials and Available Class-Race Combinations"
+https://www.wowhead.com/forever/guide/new-race-class-combinations .
+
+- Alliance: Human (Hunter, Mage, Paladin, Priest, Rogue, Warlock, Warrior); Dwarf (Hunter, Paladin, Priest, Rogue, Shaman, Warrior);
+  Night Elf (Druid, Hunter, Priest, Rogue, Warrior); Gnome (Mage, Priest, Rogue, Warlock, Warrior);
+  High Order Skyborne (Druid, Hunter, Mage, Rogue, Warrior).
+- Horde: Orc (Hunter, Mage, Rogue, Shaman, Warlock, Warrior); Undead (Mage, Paladin, Priest, Rogue, Warlock, Warrior);
+  Tauren (Druid, Hunter, Shaman, Warrior); Troll (Hunter, Mage, Priest, Rogue, Shaman, Warlock, Warrior);
+  Windshaper Skyborne (Druid, Hunter, Rogue, Shaman, Warrior).
+- New vs Classic: Gnome Priest, Human Hunter, Dwarf Shaman, Orc Mage, Troll Warlock, Undead Paladin, both Skyborne races.
+  Paladins and shamans are no longer locked to one faction.
+- Blizzard race ids for Skyborne (95 Alliance, 96 Horde) come from the WoWSims Forever proto (common.proto).
+
+### 6.3 Racials
+Sources: Wowhead combinations guide (above); Wowhead "Racial Ability Tuning Pass" (Oct 26, 2026, final launch values)
+https://www.wowhead.com/forever/news/racial-ability-tuning-pass-for-wow-forever-383597 ;
+WoWSims Forever sim/core/racials.go (commit below). Launch values: Human Ruthless +1% crit, Human Spirit +10% Spirit;
+Dwarf Artisan's Precision +1% hit (Earth Fury removed); Tauren Endurance +5% health only; Orc Savage removed, Command +5% pet damage;
+Skyborne Wind-Blessed +2% haste.
+
+How GearForge uses them: a racial is scored only when it changes which item is better.
+- modeled: Dwarf +1% hit = 10 hit rating added to your totals, so the hit cap is reached sooner (WoWSims HIT = 10 rating per 1%).
+  Human Spirit x1.1 multiplies the Spirit weight. Tauren x1.05 Stamina/Health weight. Orc Blood Fury (+10% AP/SP for 15 s every 2 min)
+  is an ESTIMATE averaged to x1.0125 on attack power / spell power weights.
+- shown: Human +1% crit is added to totals (no crit cap, so it does not change rankings).
+- info: everything else (Stoneform, Shadowmeld, Skyborne haste, movement, professions, pets) is listed, not scored.
+
+| Race | Faction | Blizzard id | Modeled | Shown |
+|---|---|---|---|---|
+| Human | Alliance | 1 | The Human Spirit | Ruthless |
+| Dwarf | Alliance | 3 | Artisan's Precision | - |
+| Night Elf | Alliance | 4 | - | - |
+| Gnome | Alliance | 7 | - | - |
+| High Order Skyborne | Alliance | 95 | - | - |
+| Orc | Horde | 2 | Blood Fury | - |
+| Undead | Horde | 5 | - | - |
+| Tauren | Horde | 6 | Endurance | - |
+| Troll | Horde | 8 | - | - |
+| Windshaper Skyborne | Horde | 96 | - | - |
+
+### 6.4 Armor and weapons
+- Armor: Forever keeps the Classic armor rules: cloth (mage, priest, warlock), leather (druid, rogue),
+  hunter/shaman leather then mail at level 40, warrior/paladin mail then plate at level 40; shields for warrior, paladin, shaman.
+  Source: https://azeroth.wiki/forever/guides/armor-each-class-can-wear (cross-check: https://undying.app/guides/weapons-armor ).
+- Weapons: METAMMO's table from the Forever client skill data, https://metammo.com/wow-forever/weapon-skills : the only change
+  vs Classic is rogues can learn one-handed axes; druids list polearms. Blizzard's Mage & Shaman deep dive
+  https://news.blizzard.com/en-us/article/24302097/world-of-warcraft-forever-class-deep-dives-mage-and-shaman : shaman
+  two-handed axes and maces are baseline (no talent). Wowhead Enhancement guide
+  https://www.wowhead.com/forever/guide/classes/shaman/enhancement/overview-pve-dps : shamans do not dual wield.
+- Class-restricted items (item.c) and faction-restricted items (item.f, or every source locked to the other faction) are filtered.
+- One documented exclusion: 17142 Shard of the Defiler (in the WoWSims db with no source; never obtainable).
+
+### 6.5 Stat weights: simulated vs fallback
+WoWSims Forever commit used: 6726d837a98660485be43d50876b278724174d9f (Dec 15, 2026, 09:59 PST).
+Caps: WoWSims ui/specs/*/spec.ts statCaps and softCapBreakpoints (post-cap EP per % divided by 10 to get EP per rating).
+
+- sim: weights from makePresetEpWeights in that spec's presets.ts (or feral_ep.ts / feralbear/ep.ts). Hybrid feral = 0.5 Cat + 0.5 Bear.
+- preset: priest healer presets (WoWSims ships them, but they are not tied to a sim run of a healing rotation).
+- fallback: WoWSims has no sim for the spec. The site shows "Fallback weights, not simulated" plus a banner and the derivation.
+  - F1 (Mage x3, Warlock x3): median of the Balance, Elemental and Shadow sim weights: Int 0.23, Spirit 0.02, Spell Penetration 2.15,
+    Hit 1.18, Crit 0.72, Haste 1, MP5 0.04, Spell Damage 1; main school damage = 1 (Demonology: Shadow 0.5 + Fire 0.5).
+    Hit caps from Wowhead stat-priority guides: Fire/Arcane 17%, Frost 12%, Affliction 12%, Demonology 17%, Destruction 12%.
+  - F2 (Holy Paladin, Resto Shaman, Resto Druid): Healing Power = 1, then the averaged WoWSims priest-healer magnitudes
+    [0.4475, 0.4275, 0.3075, 0.2625, 0.2] in the order Wowhead gives (Holy Pal: Int > Crit > Spirit > MP5;
+    Resto Shaman: Crit > Haste > Int > Spirit > MP5; Resto Druid: Spirit > Crit > Haste > MP5 > Int).
+  - F3 (Protection Paladin): WoWSims warrior protection "Balanced", with Spell Damage / Holy Damage = (Stamina + Strength)/2 = 0.89
+    and Hit = Strength 0.63; caps 8% hit and 6.5% expertise (Wowhead Prot Paladin stat priority).
+  - Wowhead stat-priority pages used: /forever/guide/classes/{mage/arcane,mage/fire,mage/frost,warlock/affliction,warlock/demonology,
+    warlock/destruction}/stat-priority-pve-dps, {paladin/holy,shaman/restoration,druid/restoration}/stat-priority-pve-healer,
+    paladin/protection/stat-priority-pve-tank (all under https://www.wowhead.com ).
+
+| Class | Spec | Source | Weight sets |
+|---|---|---|---|
+| Warrior | Arms | sim | Pre-BiS - Arms |
+| Warrior | Fury | sim | Pre-BiS - Fury; Pre-BiS - Fury 2H |
+| Warrior | Protection | sim | Pre-BiS - Balanced; Pre-BiS - Offensive |
+| Paladin | Holy | fallback | Fallback (healer) |
+| Paladin | Protection | fallback | Fallback (tank) |
+| Paladin | Retribution | sim | Unsealed Wrath; Holy Shock |
+| Hunter | Beast Mastery | sim | Weave; Turret; Melee |
+| Hunter | Marksmanship | sim | Turret; Weave; Melee |
+| Hunter | Survival | sim | Melee; Weave; Turret |
+| Rogue | Assassination | sim | Assassination |
+| Rogue | Combat | sim | Combat Sinister; Combat Daggers |
+| Rogue | Subtlety | sim | Subtlety |
+| Priest | Discipline | preset | Disc Single-Target; Disc Raid Healing |
+| Priest | Holy | preset, sim | Holy Single-Target; Holy Raid Healing; Smite (damage) |
+| Priest | Shadow | sim | Shadow |
+| Shaman | Elemental | sim | Default |
+| Shaman | Enhancement | sim | Pre-BiS |
+| Shaman | Restoration | fallback | Fallback (healer) |
+| Mage | Arcane | fallback | Fallback (caster) |
+| Mage | Fire | fallback | Fallback (caster) |
+| Mage | Frost | fallback | Fallback (caster) |
+| Warlock | Affliction | fallback | Fallback (caster) |
+| Warlock | Demonology | fallback | Fallback (caster) |
+| Warlock | Destruction | fallback | Fallback (caster) |
+| Druid | Balance | sim | Pre-BiS |
+| Druid | Feral | sim | Cat (damage); Bear (tank); Hybrid (cat + bear) |
+| Druid | Restoration | fallback | Fallback (healer) |
+
+### 6.6 Known gaps
+Talents are not read; enchants and random-suffix items are skipped; only auto-generated set bonuses are valued; the hunter
+spec-to-preset mapping (BM = Weave, MM = Turret, SV = Melee) is our choice; Feral Combat Skill and per-school hit pseudo stats
+are ignored; all WoWSims weights are tuned for level 60; fallback weights are rough; Orc Blood Fury is an estimate.

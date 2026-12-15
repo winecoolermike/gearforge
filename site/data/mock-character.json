@@ -16,7 +16,10 @@
    "id": 2,
    "name": "Normal"
   },
-  "race": null
+  "race": {
+   "id": 3,
+   "name": "Dwarf"
+  }
  },
  "equipment": {
   "character": {

@@ -1,9 +1,9 @@
 {
  "source": "https://github.com/wowsims/forever",
  "license": "MIT",
- "commit": "d739cb8e3429afdbf10bb7274eca918ec5fa8b6d",
- "commitDate": "2026-12-14T20:52:47Z",
- "extracted": "2026-12-14T13:37:42",
+ "commit": "6726d837a98660485be43d50876b278724174d9f",
+ "commitDate": "2026-12-15T17:59:33Z",
+ "extracted": "2026-12-15T10:08:27",
  "mechanics": {
   "CHARACTER_LEVEL": 60.0,
   "EXPERTISE_RATING_PER_EXPERTISE_PERCENT": 10.0,

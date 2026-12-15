@@ -63,3 +63,13 @@ footer{max-width:760px;margin:10px auto 30px;padding:0 16px;color:var(--mut);fon
 footer .small{font-size:12px}
 .q0{color:#9d9d9d}.q1{color:#fff}.q2{color:#1eff00}.q3{color:#0070dd}.q4{color:#a335ee}.q5{color:#ff8000}
 @media(min-width:700px){.row{gap:14px}.picks li{padding-left:48px}}
+.seg{display:flex;gap:8px;margin:4px 0 12px}.segbtn{flex:1;background:#0a1330;color:var(--mut);border-color:var(--line)}
+.segbtn.on[data-faction="1"]{border-color:var(--cy);color:var(--cy);box-shadow:0 0 12px rgba(34,230,255,.3)}
+.segbtn.on[data-faction="2"]{border-color:#ff6b7d;color:#ff9aa6;box-shadow:0 0 12px rgba(255,107,125,.25)}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:8px;margin:4px 0}
+.badge.sim{background:rgba(57,255,136,.12);color:var(--gr);border:1px solid var(--gr)}
+.badge.preset{background:rgba(34,230,255,.1);color:var(--cy);border:1px solid var(--cy)}
+.badge.fallback{background:rgba(255,201,60,.12);color:var(--go);border:1px solid var(--go)}
+details.more{border:0}details.more summary{padding:6px 0;min-height:0;font-size:13px;color:var(--cy)}
+.racials{list-style:none;padding:0;margin:6px 0 0;font-size:14px}.racials li{padding:6px 0;border-top:1px solid var(--line)}
+.tag{font-size:11px;font-weight:800;padding:1px 6px;border-radius:5px;margin-right:6px}.tag.modeled{background:var(--gr);color:#03141c}.tag.shown{background:var(--cy);color:#03141c}.tag.info{background:#16224a;color:var(--mut)}

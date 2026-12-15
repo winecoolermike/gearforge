@@ -4,7 +4,7 @@ Free WoW Forever gear upgrade finder. Live at https://winecoolermike.github.io/g
 
 - site/ — the static site (open with any static server). js/engine.js = scoring, js/app.js = UI, data/ = extracted WoWSims data + sample character.
 - worker/ — Cloudflare Worker proxy for Blizzard OAuth (see worker/README.md). Not deployed.
-- tools/extract_wowsims.py — rebuilds site/data from research/ (WoWSims Forever files). tools/make_mock.py — sample character. tools/test_engine.mjs — quick engine check with node.
+- tools/extract_wowsims.py — rebuilds site/data from research/ (WoWSims Forever files). tools/make_mock.py — sample character. tools/build_specs.py — builds site/data/specs.json (every class/spec, sim vs fallback weights, caps) and site/data/races.json (races, factions, racials). tools/test_engine.mjs — runs every spec x weight set x race at levels 20 and 60 with node.
 - research/ — raw downloads from github.com/wowsims/forever (MIT), not in the repo.
 - RESEARCH.md, BUILD_PLAN.md — findings and plan. screenshots-mobile/ — 390px screenshots.
 
