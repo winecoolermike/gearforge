@@ -1,0 +1,686 @@
+{
+ "_sample": "SAMPLE DATA - invented character, real WoWSims Forever item IDs. Not a real player.",
+ "profile": {
+  "name": "Sample",
+  "surname": "Stormcaller",
+  "level": 21,
+  "faction": {
+   "type": "ALLIANCE",
+   "name": "Alliance"
+  },
+  "character_class": {
+   "id": 7,
+   "name": "Shaman"
+  },
+  "ruleset": {
+   "id": 2,
+   "name": "Normal"
+  },
+  "race": null
+ },
+ "equipment": {
+  "character": {
+   "name": "Sample"
+  },
+  "equipped_items": [
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/273088?namespace=static-forever-us"
+     },
+     "id": 273088
+    },
+    "slot": {
+     "type": "NECK",
+     "name": "Neck"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Snake Eye Kaleidoscope",
+    "level": {
+     "value": 22,
+     "display_string": "Item Level 22"
+    },
+    "requirements": {
+     "level": {
+      "value": 17,
+      "display_string": "Requires Level 17"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "STRENGTH",
+       "name": "Strength"
+      },
+      "value": 1
+     },
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 1
+     },
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 1
+     },
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 1
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 1
+     },
+     {
+      "type": {
+       "type": "ARCANERESISTANCE",
+       "name": "ArcaneResistance"
+      },
+      "value": 1
+     },
+     {
+      "type": {
+       "type": "FIRERESISTANCE",
+       "name": "FireResistance"
+      },
+      "value": 1
+     },
+     {
+      "type": {
+       "type": "FROSTRESISTANCE",
+       "name": "FrostResistance"
+      },
+      "value": 1
+     },
+     {
+      "type": {
+       "type": "NATURERESISTANCE",
+       "name": "NatureResistance"
+      },
+      "value": 1
+     },
+     {
+      "type": {
+       "type": "SHADOWRESISTANCE",
+       "name": "ShadowResistance"
+      },
+      "value": 1
+     }
+    ]
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/5404?namespace=static-forever-us"
+     },
+     "id": 5404
+    },
+    "slot": {
+     "type": "SHOULDER",
+     "name": "Shoulders"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Serpent's Shoulders",
+    "level": {
+     "value": 23,
+     "display_string": "Item Level 23"
+    },
+    "requirements": {
+     "level": {
+      "value": 18,
+      "display_string": "Requires Level 18"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 5
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 7
+     }
+    ],
+    "armor": {
+     "value": 68
+    }
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/6629?namespace=static-forever-us"
+     },
+     "id": 6629
+    },
+    "slot": {
+     "type": "BACK",
+     "name": "Back"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Sporid Cape",
+    "level": {
+     "value": 22,
+     "display_string": "Item Level 22"
+    },
+    "requirements": {
+     "level": {
+      "value": 17,
+      "display_string": "Requires Level 17"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 6
+     }
+    ],
+    "armor": {
+     "value": 20
+    }
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/6473?namespace=static-forever-us"
+     },
+     "id": 6473
+    },
+    "slot": {
+     "type": "CHEST",
+     "name": "Chest"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Armor of the Fang",
+    "level": {
+     "value": 23,
+     "display_string": "Item Level 23"
+    },
+    "requirements": {
+     "level": {
+      "value": 18,
+      "display_string": "Requires Level 18"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "STRENGTH",
+       "name": "Strength"
+      },
+      "value": 3
+     },
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 3
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 10
+     }
+    ],
+    "armor": {
+     "value": 91
+    }
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/1974?namespace=static-forever-us"
+     },
+     "id": 1974
+    },
+    "slot": {
+     "type": "WRIST",
+     "name": "Wrist"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Mindthrust Bracers",
+    "level": {
+     "value": 22,
+     "display_string": "Item Level 22"
+    },
+    "requirements": {
+     "level": {
+      "value": 17,
+      "display_string": "Requires Level 17"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 1
+     },
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 5
+     },
+     {
+      "type": {
+       "type": "MP5",
+       "name": "MP5"
+      },
+      "value": 3
+     }
+    ],
+    "armor": {
+     "value": 17
+    }
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/252495?namespace=static-forever-us"
+     },
+     "id": 252495
+    },
+    "slot": {
+     "type": "HANDS",
+     "name": "Hands"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Trapper's Leather Gloves",
+    "level": {
+     "value": 20,
+     "display_string": "Item Level 20"
+    },
+    "requirements": {
+     "level": {
+      "value": 15,
+      "display_string": "Requires Level 15"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 4
+     },
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 4
+     },
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 3
+     }
+    ],
+    "armor": {
+     "value": 53
+    }
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/252429?namespace=static-forever-us"
+     },
+     "id": 252429
+    },
+    "slot": {
+     "type": "WAIST",
+     "name": "Waist"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Trapper's Leather Belt",
+    "level": {
+     "value": 17,
+     "display_string": "Item Level 17"
+    },
+    "requirements": {
+     "level": {
+      "value": 12,
+      "display_string": "Requires Level 12"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 4
+     },
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 4
+     },
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 3
+     }
+    ],
+    "armor": {
+     "value": 45
+    }
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/1934?namespace=static-forever-us"
+     },
+     "id": 1934
+    },
+    "slot": {
+     "type": "LEGS",
+     "name": "Legs"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Stonemason Trousers",
+    "level": {
+     "value": 20,
+     "display_string": "Item Level 20"
+    },
+    "requirements": {
+     "level": {
+      "value": 15,
+      "display_string": "Requires Level 15"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 7
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 7
+     }
+    ],
+    "armor": {
+     "value": 75
+    }
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/253895?namespace=static-forever-us"
+     },
+     "id": 253895
+    },
+    "slot": {
+     "type": "FEET",
+     "name": "Feet"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Shadow Boots",
+    "level": {
+     "value": 17,
+     "display_string": "Item Level 17"
+    },
+    "requirements": {
+     "level": {
+      "value": 12,
+      "display_string": "Requires Level 12"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 4
+     },
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 3
+     },
+     {
+      "type": {
+       "type": "SHADOWDAMAGE",
+       "name": "ShadowDamage"
+      },
+      "value": 6
+     }
+    ],
+    "armor": {
+     "value": 23
+    }
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/1156?namespace=static-forever-us"
+     },
+     "id": 1156
+    },
+    "slot": {
+     "type": "FINGER_1",
+     "name": "Ring 1"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Lavishly Jeweled Ring",
+    "level": {
+     "value": 22,
+     "display_string": "Item Level 22"
+    },
+    "requirements": {
+     "level": {
+      "value": 17,
+      "display_string": "Requires Level 17"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 2
+     },
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 6
+     }
+    ]
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/271216?namespace=static-forever-us"
+     },
+     "id": 271216
+    },
+    "slot": {
+     "type": "MAIN_HAND",
+     "name": "Main Hand"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Scepter of the Abandoned",
+    "level": {
+     "value": 22,
+     "display_string": "Item Level 22"
+    },
+    "requirements": {
+     "level": {
+      "value": 17,
+      "display_string": "Requires Level 17"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "HEALINGPOWER",
+       "name": "HealingPower"
+      },
+      "value": 24
+     },
+     {
+      "type": {
+       "type": "SPELLDAMAGE",
+       "name": "SpellDamage"
+      },
+      "value": 24
+     },
+     {
+      "type": {
+       "type": "SHADOWRESISTANCE",
+       "name": "ShadowResistance"
+      },
+      "value": 5
+     }
+    ],
+    "weapon": {
+     "damage": {
+      "min_value": 17,
+      "max_value": 33
+     },
+     "attack_speed": {
+      "value": 2600
+     },
+     "dps": {
+      "value": 9.8
+     }
+    }
+   },
+   {
+    "item": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/item/13245?namespace=static-forever-us"
+     },
+     "id": 13245
+    },
+    "slot": {
+     "type": "OFF_HAND",
+     "name": "Off Hand"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Kresh's Back",
+    "level": {
+     "value": 23,
+     "display_string": "Item Level 23"
+    },
+    "requirements": {
+     "level": {
+      "value": 18,
+      "display_string": "Requires Level 18"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "DEFENSERATING",
+       "name": "DefenseRating"
+      },
+      "value": 5
+     },
+     {
+      "type": {
+       "type": "BLOCKVALUE",
+       "name": "BlockValue"
+      },
+      "value": 10
+     }
+    ],
+    "armor": {
+     "value": 528
+    }
+   }
+  ]
+ }
+}

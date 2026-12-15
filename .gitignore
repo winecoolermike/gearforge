@@ -1,0 +1,7 @@
+research/
+screenshots-mobile/
+.dev.vars
+.env
+*.env
+node_modules/
+.wrangler/

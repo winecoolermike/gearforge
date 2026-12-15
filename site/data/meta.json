@@ -1,0 +1,25 @@
+{
+ "source": "https://github.com/wowsims/forever",
+ "license": "MIT",
+ "commit": "d739cb8e3429afdbf10bb7274eca918ec5fa8b6d",
+ "commitDate": "2026-12-14T20:52:47Z",
+ "extracted": "2026-12-14T13:37:42",
+ "mechanics": {
+  "CHARACTER_LEVEL": 60.0,
+  "EXPERTISE_RATING_PER_EXPERTISE_PERCENT": 10.0,
+  "HASTE_RATING_PER_HASTE_PERCENT": 10.0,
+  "CRIT_RATING_PER_CRIT_PERCENT": 14.0,
+  "HIT_RATING_PER_HIT_PERCENT": 10.0,
+  "DODGE_RATING_PER_DODGE_PERCENT": 12.0,
+  "PARRY_RATING_PER_PARRY_PERCENT": 15.0,
+  "DEFENSE_RATING_PER_DEFENSE_LEVEL": 1.0,
+  "BLOCK_RATING_PER_BLOCK_PERCENT": 5.0,
+  "MISS_DODGE_PARRY_BLOCK_CRIT_CHANCE_PER_DEFENSE": 0.04
+ },
+ "files": [
+  "assets/database/db.json",
+  "ui/specs/*/*/presets.ts",
+  "sim/common/forever/item_sets_auto_gen.go",
+  "ui/sim/constants/mechanics.ts"
+ ]
+}

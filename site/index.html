@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d1f">
+<title>GearForge · WoW Forever gear upgrades</title>
+<meta name="description" content="Free WoW Forever gear upgrade finder: look up your character, see what to get next and why.">
+<link rel="stylesheet" href="css/style.css">
+<script>const whTooltips = {colorLinks: true, iconizeLinks: true, renameLinks: false, iconSize: 'small'};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">⚒</span><span>Gear<b>Forge</b></span></div>
+  <p class="tag">Your next WoW Forever upgrades, biggest first, with the reason for each.</p>
+</header>
+
+<main>
+  <section class="card" id="lookup">
+    <h2>Find your character</h2>
+    <form id="lookupForm" autocomplete="off">
+      <div class="row">
+        <label>Region
+          <select id="region"><option value="us">Americas</option><option value="eu">Europe</option><option value="kr">Korea</option><option value="tw">Taiwan</option></select>
+        </label>
+        <label>Level
+          <input id="level" type="number" min="1" max="60" inputmode="numeric" placeholder="auto">
+        </label>
+      </div>
+      <div class="row">
+        <label>First name <input id="first" placeholder="e.g. Sample" autocapitalize="words"></label>
+        <label>Surname <input id="surname" placeholder="e.g. Stormcaller" autocapitalize="words"></label>
+      </div>
+      <p class="hint">WoW Forever has no realms: characters are found by first name + surname per region. They appear from level 10, after you log out.</p>
+      <p class="hint" id="liveNote"><span class="chip go">Coming soon</span> Live character lookup is coming soon. Until then the sample level-21 shaman below shows how GearForge works. You can still change the spec, weight set and level.</p>
+      <div class="row">
+        <label>Spec <select id="spec"></select></label>
+        <label>Weight set <select id="preset"></select></label>
+      </div>
+      <div class="btns">
+        <button type="submit" class="primary" id="lookupBtn">Look up</button>
+        <button type="button" id="sampleBtn" class="ghost">Try the sample shaman</button>
+      </div>
+      <div id="status" class="status" role="status"></div>
+    </form>
+  </section>
+
+  <section id="results" hidden>
+    <section class="card summary" id="summary"></section>
+
+    <section class="card">
+      <h2>What to get, <span class="cy">biggest gain first</span></h2>
+      <p class="hint" id="picksHint"></p>
+      <ol class="picks" id="picks"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Slot by slot</h2>
+      <p class="hint">Everything your level can use, ranked for your spec. <b class="t-bis">BiS</b> is the top pick (or within 0.5%), <b class="t-great">Great</b> within 2%, <b class="t-good">Good</b> within 5%, <b class="t-opt">Option</b> the rest. Tap a slot to open it.</p>
+      <label class="inline"><input type="checkbox" id="showNoReq" checked> Include gear with no level requirement (up to 10 item levels above you)</label>
+      <div id="slots"></div>
+    </section>
+
+    <section class="card">
+      <h2>What you wear</h2>
+      <ul class="worn" id="worn"></ul>
+      <div id="setsBox"></div>
+    </section>
+  </section>
+
+  <section class="card how">
+    <h2>How the score works</h2>
+    <ul>
+      <li>Each stat is worth what the open-source <a href="https://github.com/wowsims/forever">WoWSims Forever</a> simulator measured for your spec at level 60 (its published stat weights). Below 60 we still use those values, so read the numbers as a ranking, not exact damage.</li>
+      <li>Hit only counts up to the cap the simulator states for your spec (for example 17% spell hit for Elemental, 8% melee hit for Enhancement). Hit from talents is not read yet.</li>
+      <li>Set bonuses count by how many pieces you wear. Simple stat bonuses are added to the score; special effects are listed but not scored yet.</li>
+      <li>Weapon damage per second is valued for specs where the simulator gives it a weight. Stat procs and on-use trinkets are averaged by uptime (an estimate). Damage procs are not scored yet.</li>
+      <li>Enchants, random-suffix greens ("of the Eagle") and talents are not included yet.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Character data: <a href="https://develop.battle.net/">Blizzard Battle.net API</a>. World of Warcraft and Blizzard are trademarks of Blizzard Entertainment, Inc. GearForge is a fan site and is not affiliated with Blizzard.</p>
+  <p>Items, sources, stat weights and set bonuses: <a href="https://github.com/wowsims/forever">WoWSims Forever</a> (MIT licence), data version <span id="dataVer">…</span>.</p>
+  <p>Tooltips and item icons: <a href="https://www.wowhead.com/forever">Wowhead</a>.</p>
+  <p class="small">GearForge stores nothing about you. Free, no ads, no sign-in.</p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
