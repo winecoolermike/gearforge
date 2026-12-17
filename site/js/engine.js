@@ -1,4 +1,4 @@
-// GearForge scoring engine. Plain ES module, no dependencies.
+// MyNextUpgrade scoring engine. Plain ES module, no dependencies.
 // Stat weights, items and set bonuses come from WoWSims Forever (MIT) via tools/extract_wowsims.py and tools/build_specs.py.
 // Specs without WoWSims weights use documented fallback weights (source 'fallback'); see RESEARCH.md.
 

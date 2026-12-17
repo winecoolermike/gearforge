@@ -1,6 +1,6 @@
-# GearForge
+# MyNextUpgrade
 
-Free WoW Forever gear upgrade finder. Live at https://winecoolermike.github.io/gearforge/ (sample-character mode until live lookup is switched on).
+Free WoW Forever gear upgrade finder. Live at https://mynextupgrade.com/ (sample-character mode until live lookup is switched on).
 
 - site/ — the static site (open with any static server). js/engine.js = scoring, js/app.js = UI, data/ = extracted WoWSims data + sample character.
 - worker/ — Cloudflare Worker proxy for Blizzard OAuth (see worker/README.md). Not deployed.

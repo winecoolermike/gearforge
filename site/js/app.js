@@ -22,7 +22,7 @@ function updateSeo() {
   let who = sp.name + ' ' + cls;
   if (sp.name === cls) who = cls;                       // e.g. a spec named after its class
   // Keep titles near 60 characters: drop the brand on long spec names (e.g. Beast Mastery Hunter).
-  const title = who.length >= 20 ? who + ' BiS & Upgrades – WoW Forever' : who + ' BiS & Upgrades – WoW Forever | GearForge';
+  const title = who.length >= 20 ? who + ' BiS & Upgrades – WoW Forever' : who + ' BiS & Upgrades – WoW Forever | MyNextUpgrade';
   const desc = 'WoW Forever ' + who + ' BiS list and upgrade finder: next gear upgrades biggest first, every slot ranked BiS, Great, Good or Option by level.';
   document.title = title;
   setMeta('meta[name="description"]', desc);
@@ -113,7 +113,7 @@ function render() {
   const [bc, bt] = BADGE[prof.source] || BADGE.fallback;
   html += '<div><span class="badge ' + bc + '">' + bt + '</span> <span class="hint">' + esc(prof.presetName) + '</span></div>';
   if (prof.source === 'fallback') {
-    html += '<div class="banner">These weights were not simulated. WoWSims Forever has none for ' + esc(sp.name) + ' ' + esc(CLASSES[state.classId]?.name) + ' yet, so GearForge built them from WoWSims numbers for similar specs plus Wowhead\'s stat guide. Treat the ranking as a rough guide.</div>';
+    html += '<div class="banner">These weights were not simulated. WoWSims Forever has none for ' + esc(sp.name) + ' ' + esc(CLASSES[state.classId]?.name) + ' yet, so MyNextUpgrade built them from WoWSims numbers for similar specs plus Wowhead\'s stat guide. Treat the ranking as a rough guide.</div>';
     html += '<details class="more"><summary>How these fallback weights were made</summary><p class="hint">' + esc(prof.derivation) + '</p><p class="hint">' + prof.refs.map(u => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https:\/\/(www\.)?/, '').slice(0, 60)) + '</a>').join('<br>') + '</p></details>';
   } else {
     html += '<div class="hint">Weights: <a href="https://github.com/wowsims/forever/blob/' + engine.specs.commit + '/' + esc(prof.file) + '#L' + prof.line + '" target="_blank" rel="noopener">' + esc(prof.file) + '</a>' + (prof.source === 'preset' ? ' (WoWSims preset; WoWSims does not say how it was measured)' : '') + '</div>';
@@ -127,7 +127,7 @@ function render() {
   if (!prof.caps.HitRating && sp.role !== 'healer') html += '<div class="hint">No hit cap set for these weights.</div>';
   if (unknown.length) html += '<div class="banner">Not in the WoWSims item list, scored from Blizzard\'s stats: ' + esc(unknown.join(', ')) + '</div>';
   const rc = prof.race;
-  if (rc) html += '<details class="more"><summary>' + esc(rc.name) + ' racials and what GearForge does with them</summary><ul class="racials">' + rc.racials.map(x => '<li><span class="tag ' + x.scoring + '">' + ({modeled: 'Scored', shown: 'Shown', info: 'Info'}[x.scoring]) + '</span><b>' + esc(x.name) + '</b>: ' + esc(x.text) + (x.how ? ' <span class="hint">' + esc(x.how) + '</span>' : '') + '</li>').join('') + '</ul></details>';
+  if (rc) html += '<details class="more"><summary>' + esc(rc.name) + ' racials and what MyNextUpgrade does with them</summary><ul class="racials">' + rc.racials.map(x => '<li><span class="tag ' + x.scoring + '">' + ({modeled: 'Scored', shown: 'Shown', info: 'Info'}[x.scoring]) + '</span><b>' + esc(x.name) + '</b>: ' + esc(x.text) + (x.how ? ' <span class="hint">' + esc(x.how) + '</span>' : '') + '</li>').join('') + '</ul></details>';
   html += '<div class="hint">Analysed in ' + ms + ' ms.</div>';
   $('summary').innerHTML = html;
 
@@ -183,4 +183,4 @@ try {
   if (q.get('level')) state.level = Math.max(1, Math.min(60, +q.get('level') || 21));
   if (q.get('gear') === 'empty') state.gearMode = 'empty';
   rerender();
-} catch (err) { setStatus('Could not load GearForge data: ' + err.message, 'status', true); }
+} catch (err) { setStatus('Could not load MyNextUpgrade data: ' + err.message, 'status', true); }

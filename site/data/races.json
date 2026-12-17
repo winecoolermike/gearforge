@@ -145,7 +145,7 @@
    "racials": [
     {
      "name": "Expansive Mind",
-     "text": "Max mana +5% (priest, mage, warlock) or max rage/energy +5%. GearForge weights do not value mana directly, so not scored.",
+     "text": "Max mana +5% (priest, mage, warlock) or max rage/energy +5%. MyNextUpgrade weights do not value mana directly, so not scored.",
      "scoring": "info"
     },
     {
