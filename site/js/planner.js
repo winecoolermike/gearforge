@@ -51,11 +51,19 @@ export const SOURCES = [
   ['dungeon', 'Dungeons'], ['world', 'Quests, vendors and world'], ['crafted', 'Crafting'],
   ['raid', 'Raids'], ['rep', 'Reputation'], ['pvp', 'PvP'],
 ];
+// Zones that are raids (from raid drops), so quests handed in inside a raid count as raid gear.
+const RAID_ZONES = new Set();
+const zoneOf = s => { const i = (s.t || '').lastIndexOf(' - '); return i > 0 ? s.t.slice(i + 3) : ''; };
+export const raidZones = () => RAID_ZONES;
+export function learnRaidZones(items) { for (const it of items) for (const s of it.src || []) if (s.k === 'drop' && s.d === 2) { const z = zoneOf(s); if (z) RAID_ZONES.add(z); } return RAID_ZONES; }
 export function buckets(item) {
+  if (item.q === 5) return ['raid']; // legendaries come from raid content
   if (!item.src?.length) return ['world'];
   const b = new Set();
   for (const s of item.src) {
     if (s.k === 'drop') b.add(s.d === 2 ? 'raid' : s.d === 1 ? 'dungeon' : 'world');
+    else if (s.k === 'quest' && RAID_ZONES.has(zoneOf(s))) b.add('raid'); // raid quests (tier tokens, AQ/Naxx rewards) count as raid gear
+    else if (s.k === 'vendor' && item.src.some(x => x.k === 'pvp')) b.add('pvp'); // PvP quartermasters
     else if (s.k === 'quest' || s.k === 'vendor') b.add('world');
     else if (s.k === 'crafted') b.add('crafted');
     else if (s.k === 'rep') b.add('rep');
@@ -72,7 +80,7 @@ export function sourceText(item, faction) {
 }
 
 export class Planner {
-  constructor(engine) { this.e = engine; this.poolCache = new Map(); }
+  constructor(engine) { this.e = engine; this.poolCache = new Map(); learnRaidZones(engine.items.values ? engine.items.values() : engine.items); }
 
   maxArmor(classId, level) { const c = CLASSES[classId]; return (c.armor40 && level >= 40) ? c.armor40 : Math.max(...c.armor); }
   armorOk(item, ctx) {
