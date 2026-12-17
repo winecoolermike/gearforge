@@ -59,7 +59,8 @@
         {"@type": "Question", "name": "Which classes and specs are covered?", "acceptedAnswer": {"@type": "Answer", "text": "All 9 WoW Forever classes and all 27 specs, for all 10 races on both Alliance and Horde. For example you can open an Elemental Shaman BiS list, a Fury Warrior BiS list or a Holy Priest BiS list, and items are filtered by the armor, weapons and faction your character can use."}},
         {"@type": "Question", "name": "How are items scored?", "acceptedAnswer": {"@type": "Answer", "text": "Each stat is worth what the open-source WoWSims Forever simulator measured for your spec. Hit and expertise count only up to their caps, set bonuses count by the pieces you wear, and racial bonuses such as Dwarf hit are included. Specs that WoWSims has not simulated yet use clearly labelled fallback weights."}},
         {"@type": "Question", "name": "Can I see BiS gear while leveling, or pre-raid BiS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Set any level from 1 to 60 and the slot-by-slot rankings only show items that level can use, including gear with no level requirement, so you get leveling BiS by level. At level 60 the top of each list before raid gear is your pre-raid BiS."}},
-        {"@type": "Question", "name": "Can I look up my own character?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type your character's first name and surname, pick US or EU and press Find my upgrades. MyNextUpgrade reads your level, class, race and equipped gear from Blizzard (as of your last logout) and plans from there. You can also try the sample character or start a fresh character of any class."}},
+        {"@type": "Question", "name": "Is there a WoW Forever BiS list for level 60?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The BiS lists page has a level 60 pre-raid BiS and raid BiS list for every spec, with the top three items per slot, a two-hand vs one-hand weapon comparison, enchants, and a checklist that remembers what you already own."}},
+        {"@type": "Question", "name": "Can I look up my own character?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type your character's first name and surname, pick US or EU and press Show my upgrades. MyNextUpgrade reads your level, class, race and equipped gear from Blizzard (as of your last logout) and plans from there. You can also try the sample character or start a fresh character of any class."}},
         {"@type": "Question", "name": "Is MyNextUpgrade free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, has no ads and needs no sign-in. MyNextUpgrade is a fan-made tool and is not affiliated with Blizzard Entertainment."}}
       ]
     }
@@ -72,21 +73,27 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true">⚒</span><span>MyNext<b>Upgrade</b></span></div>
+  <div class="topbar"><a class="brand" href="./"><span class="logo" aria-hidden="true">⚒</span><span>MyNext<b>Upgrade</b></span></a>
+    <nav class="topnav" aria-label="Site"><a href="./" aria-current="page">Upgrade finder</a><a href="bis/">BiS lists</a></nav></div>
   <h1 class="h1">WoW Forever upgrade finder &amp; BiS list</h1>
-  <p class="intro">Type your character's name: we read what you wear from Blizzard, build the best set you can get at your level, and list what to get first, each with a plain reason. Free, no ads, no sign-in.</p>
+  <p class="intro">Your personal gear to-do list. Enter your character and see which pieces to chase next, where to go for them, and what each one improves. Free, no ads, no account.</p>
 </header>
 
 <main>
   <section class="card lookup" id="lookup">
     <form id="lookupForm" autocomplete="off">
-      <label class="namef">Character name and surname <input id="charName" placeholder="e.g. Maddog Mitch" autocapitalize="words" spellcheck="false" enterkeyhint="search"></label>
+      <label class="namef">Your character (first name and surname) <input id="charName" placeholder="e.g. Maddog Mitch" autocapitalize="words" spellcheck="false" enterkeyhint="search"></label>
       <div class="regionf"><span class="lbl-t">Region</span><div class="seg" role="group" aria-label="Region"><button type="button" class="segbtn on" data-region="us">US</button><button type="button" class="segbtn" data-region="eu">EU</button></div></div>
-      <button type="submit" class="primary find" id="findBtn">Find my upgrades</button>
+      <button type="submit" class="primary find" id="findBtn">Show my upgrades</button>
     </form>
     <div id="lookupStatus" class="status" role="status"></div>
-    <p class="hint">Read live from Blizzard as of your last logout; characters show up from level 10. Nothing is stored. No character? <button type="button" class="linkbtn" id="trySample">Try the sample</button> or <button type="button" class="linkbtn" id="tryFresh">plan a fresh character</button>.</p>
+    <ol class="steps" aria-label="How it works"><li><b>Search</b> your character (level 10+, as of your last logout)</li><li><b>Check</b> spec, level and weapons on the settings panel</li><li><b>Go</b>: grab the top upgrades, or follow the stops to get several per trip</li></ol>
+    <p class="hint">Nothing is saved on our side. No character handy? <button type="button" class="linkbtn" id="trySample">Open the sample shaman</button> or <button type="button" class="linkbtn" id="tryFresh">start a blank character</button>. Want level 60 lists? <a href="bis/">Browse BiS lists by spec</a>.</p>
   </section>
+
+  <nav class="jump" id="jump" aria-label="Jump to section" hidden>
+    <a href="#picksCard">Upgrades</a><a href="#routeCard">Where to go</a><a href="#glanceCard">Gear</a><a href="#slotsCard">All slots</a><a href="#enchCard">Enchants</a><a href="#unlocksCard">Next levels</a><a href="#controls" class="jset">⚙ Settings</a>
+  </nav>
 
   <div class="layout">
     <aside class="side">
@@ -99,26 +106,37 @@
     <div class="mainc" id="results" hidden>
       <section class="card headline" id="headline"></section>
 
-      <section class="card">
-        <h2>Your set <span class="cy">at a glance</span></h2>
+      <section class="card" id="glanceCard">
+        <h2>Gear overview: <span class="cy">equipped vs best</span></h2>
         <div id="glance"></div>
       </section>
 
-      <section class="card">
-        <h2>What to get, <span class="cy">biggest gain first</span></h2>
-        <p class="hint">Your best whole set, one card per slot. The label on the right is what that one piece adds if you swap it in today and change nothing else. Mark a piece as yours and the plan is rebuilt around it.</p>
+      <section class="card" id="picksCard">
+        <h2>Top upgrades, <span class="cy">ranked by gain</span></h2>
+        <p class="hint">One card per slot that can improve, best payoff first. The badge shows how much that single swap helps by itself. Already picked something up? Tap “I own this” and everything re-ranks around it (saved in this browser only).</p>
         <ol class="picks" id="picks"></ol>
       </section>
 
-      <section class="card">
-        <h2>Everything for your spec, <span class="cy">slot by slot</span></h2>
-        <p class="hint">Every piece your level can get from the sources you ticked, ranked for your spec with the rest of your best set around it. <b class="t-bis">BiS</b> is the best (or tied), <b class="t-great">Great</b> is within 1% of your total, <b class="t-good">Good</b> within 2.5%, <b class="t-option">Option</b> further back. Open a slot to see the list.</p>
+      <section class="card" id="routeCard" hidden>
+        <h2>Where to go next, <span class="cy">easiest wins first</span></h2>
+        <p class="hint">Your upgrades grouped by the place you get them. Stops are ordered by how much you gain per trip, with guaranteed sources (quests, vendors, crafting) ahead of random drops. Drop chances are not shown yet.</p>
+        <ol class="stops" id="stops"></ol>
+      </section>
+
+      <section class="card" id="slotsCard">
+        <h2>Every slot, <span class="cy">ranked</span></h2>
+        <p class="hint">All the pieces your level can use from your chosen sources, scored for your spec with your best gear in the other slots. <b class="t-bis">BiS</b> is the best (or tied), <b class="t-great">Great</b> is within 1% of your total, <b class="t-good">Good</b> within 2.5%, <b class="t-option">Option</b> further back. Open a slot to see the list.</p>
         <div id="slots"></div>
       </section>
 
+      <section class="card" id="enchCard" hidden>
+        <h2>Enchants for <span class="cy">your best gear</span></h2>
+        <div id="ench"></div>
+      </section>
+
       <section class="card" id="unlocksCard" hidden>
-        <h2>Unlocking in your <span class="cy">next 5 levels</span></h2>
-        <p class="hint">Pieces in your best set five levels from now that you can't wear yet. Handy before you spend gold on a slot.</p>
+        <h2>Coming up <span class="cy">in 5 levels</span></h2>
+        <p class="hint">Pieces that join your best set within five levels but need a higher level to wear. Worth knowing before you spend gold on that slot.</p>
         <div id="unlocks" class="ugrid"></div>
       </section>
     </div>
@@ -126,7 +144,7 @@
 
   <div class="info">
   <section class="card how">
-    <h2>How it scores</h2>
+    <h2>How we rank gear</h2>
     <ul>
       <li>Every stat is worth what the open-source <a href="https://github.com/wowsims/forever">WoWSims Forever</a> simulator measured for your spec at level 60. 17 of the 27 specs use WoWSims weights; the other 10 (mage, warlock, holy and protection paladin, restoration shaman and druid) use <b class="go">fallback weights, not simulated</b>, and the page always says which one you are looking at.</li>
       <li>Your gear is scored as a whole set: hit counts only up to your cap, set bonuses count by pieces worn, and racials such as Dwarf hit are included. Each upgrade is picked with the rest of your best set around it.</li>
@@ -134,14 +152,14 @@
     </ul>
     <h2>What it doesn't do (yet)</h2>
     <ul>
-      <li>No enchants, talents or random-suffix stats. Damage procs are not valued; stat procs are averaged by uptime.</li>
+      <li>Enchants are suggested separately and not added to item scores. Talents and random-suffix stats are not counted. Damage procs are not valued; stat procs are averaged by uptime.</li>
       <li>Below level 60 it still uses level-60 stat values, so read gains as a ranking, not exact damage.</li>
-      <li>No drop chances or auction house prices yet. Your spec is read from your gear, since Blizzard's talent data is not passed through yet; pick another spec if it's wrong.</li>
+      <li>No drop chances or auction house prices yet, so “Where to go next” ranks stops by gain and how certain the source is. Your spec is read from your gear, since Blizzard's talent data is not passed through yet; pick another spec if it's wrong.</li>
     </ul>
     <h2>Where the data comes from</h2>
     <ul>
       <li>Your character: Blizzard's Battle.net API, as of your last logout, through our own small server. Nothing is saved.</li>
-      <li>Items, sources, stat weights and set bonuses: WoWSims Forever (MIT licence). Item tooltips and icons: Wowhead.</li>
+      <li>Items, sources, enchants, stat weights and set bonuses: WoWSims Forever (MIT licence). Item tooltips and icons: Wowhead.</li>
     </ul>
   </section>
 
@@ -156,8 +174,10 @@
       <p>Each stat is worth what the open-source <a href="https://github.com/wowsims/forever">WoWSims Forever</a> simulator measured for your spec. Hit and expertise count only up to their caps, set bonuses count by the pieces you wear, and racial bonuses such as Dwarf hit are included. Specs that WoWSims has not simulated yet use clearly labelled fallback weights.</p>
       <h3>Can I see BiS gear while leveling, or pre-raid BiS?</h3>
       <p>Yes. Set any level from 1 to 60 and the slot-by-slot rankings only show items that level can use, including gear with no level requirement, so you get leveling BiS by level. At level 60, untick Raids to see your pre-raid BiS.</p>
+      <h3>Is there a WoW Forever BiS list for level 60?</h3>
+      <p>Yes. The <a href="bis/">BiS lists</a> page has a level 60 pre-raid BiS and raid BiS list for every spec, with the top three items per slot, a two-hand vs one-hand weapon comparison, enchants, and a checklist that remembers what you already own.</p>
       <h3>Can I look up my own character?</h3>
-      <p>Yes. Type your character's first name and surname, pick US or EU and press Find my upgrades. MyNextUpgrade reads your level, class, race and equipped gear from Blizzard (as of your last logout) and plans from there. You can also try the sample character or start a fresh character of any class.</p>
+      <p>Yes. Type your character's first name and surname, pick US or EU and press Show my upgrades. MyNextUpgrade reads your level, class, race and equipped gear from Blizzard (as of your last logout) and plans from there. You can also try the sample character or start a fresh character of any class.</p>
       <h3>Is MyNextUpgrade free?</h3>
       <p>Yes. It is free, has no ads and needs no sign-in. MyNextUpgrade is a fan-made tool and is not affiliated with Blizzard Entertainment.</p>
     </div>
@@ -167,7 +187,7 @@
 
 <footer>
   <p>Character data: <a href="https://develop.battle.net/">Blizzard Battle.net API</a>. World of Warcraft and Blizzard are trademarks of Blizzard Entertainment, Inc. MyNextUpgrade is a fan site and is not affiliated with Blizzard.</p>
-  <p>Items, sources, stat weights and set bonuses: <a href="https://github.com/wowsims/forever">WoWSims Forever</a> (MIT licence), data version <span id="dataVer">…</span>. Race and class combinations: Blizzard. Racials: Wowhead and WoWSims. Fallback stat priorities: Wowhead WoW Forever stat guides. Tooltips and item icons: <a href="https://www.wowhead.com/forever">Wowhead</a>.</p>
+  <p>Items, sources, enchants, stat weights and set bonuses: <a href="https://github.com/wowsims/forever">WoWSims Forever</a> (MIT licence), data version <span id="dataVer">…</span>. Race and class combinations: Blizzard. Racials: Wowhead and WoWSims. Fallback stat priorities: Wowhead WoW Forever stat guides. Tooltips and item icons: <a href="https://www.wowhead.com/forever">Wowhead</a>.</p>
   <p class="small">MyNextUpgrade stores nothing about you (items you mark as yours stay in your own browser). Free, no ads, no sign-in.</p>
 </footer>
 <script type="module" src="js/app.js"></script>

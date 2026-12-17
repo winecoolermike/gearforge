@@ -1,6 +1,7 @@
 import { Engine, SLOTS, SLOT_LABEL, CLASSES, gearFromBlizzard } from './engine.js';
 import { Planner, LEFT, RIGHT, WEAPON_ROW, SETUPS, SOURCES, setupsFor, setupOfGear, dualAt, sourceText, ARMOR_NAME } from './planner.js';
 import { WORKER_URL } from './config.js';
+import { stops, KIND_INFO, enchantPicks, enchantSource, enchantShort, priorityHtml } from './extras.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -12,7 +13,8 @@ const BADGE = {sim: ['sim', 'Simulated by WoWSims'], preset: ['preset', 'WoWSims
 const GAIN = {big: ['big', 'Big upgrade'], up: ['up', 'Upgrade'], small: ['small', 'Small upgrade'], set: ['set', 'Only with the set']};
 const LS = 'mnu-owned-v1';
 
-let engine, planner, sample;
+let engine, planner, sample, enchants = null;
+const enchantsReady = fetch('data/enchants.json').then(r => r.ok ? r.json() : []).then(j => { enchants = j; if (lastA) renderEnchants(); }).catch(() => { enchants = []; });
 const state = {
   mode: 'sample', live: null, region: 'us', faction: 1, raceKey: 'dwarf', classId: 7, specKey: 'shaman/elemental', setIdx: 0,
   level: 21, setup: 'two', sources: new Set(['dungeon', 'world', 'crafted']), armor: 'nocloth', hit: '', tab: 'now', specGuess: null,
@@ -157,9 +159,9 @@ function renderControls() {
   h += '<div class="lbl">Spec' + seg('spec', specs.map(s => [s.key, esc(s.name) + (s.weightSets[0].source === 'fallback' ? '<sup title="Fallback weights, not simulated">*</sup>' : '')]), state.specKey) + '</div>';
   if (sp.weightSets.length > 1) h += '<label class="ws">Weight set <select id="preset">' + sp.weightSets.map((w, i) => '<option value="' + i + '"' + (i === state.setIdx ? ' selected' : '') + '>' + esc(w.name) + '</option>').join('') + '</select></label>';
   h += '<div class="lbl">Your weapons' + seg('setup', setupOpts, state.setup) + '</div>';
-  h += '<div class="lbl">Where you will get gear<div class="checks">' + SOURCES.map(([k, l]) => '<label class="chk"><input type="checkbox" data-src="' + k + '"' + (state.sources.has(k) ? ' checked' : '') + '> ' + l + '</label>').join('') + '</div></div>';
+  h += '<div class="lbl">Gear sources to include<div class="checks">' + SOURCES.map(([k, l]) => '<label class="chk"><input type="checkbox" data-src="' + k + '"' + (state.sources.has(k) ? ' checked' : '') + '> ' + l + '</label>').join('') + '</div></div>';
   h += '<div class="lbl">Armor' + seg('armor', [['type', 'Only ' + ARMOR_NAME[top]], ['nocloth', 'No cloth', top === 1], ['any', 'Anything you can wear']], state.armor) + '</div>';
-  h += '<div class="ctl-grid two"><label>Hit you want from gear, % <input id="hit" inputmode="decimal" placeholder="auto (your cap)" value="' + esc(state.hit) + '"></label></div>';
+  h += '<div class="ctl-grid two"><label>Target hit % from gear <input id="hit" inputmode="decimal" placeholder="auto: your cap" value="' + esc(state.hit) + '"></label></div>';
   $('controls').innerHTML = h;
 }
 
@@ -176,7 +178,9 @@ function render() {
   renderPicks(a, gear, prof);
   renderSlots(a);
   renderUnlocks(a, gear, prof, ctx);
-  $('results').hidden = false;
+  renderRoute(a);
+  renderEnchants();
+  $('results').hidden = false; $('jump').hidden = false;
   if (window.$WowheadPower?.refreshLinks) try { window.$WowheadPower.refreshLinks(); } catch {}
 }
 function renderWho(gear, prof) {
@@ -185,7 +189,7 @@ function renderWho(gear, prof) {
   if (state.mode === 'live' && state.live) {
     const p = state.live.profile;
     who = '<b>' + esc(p.name + ' ' + (p.surname || '')) + '</b> · level ' + p.level + ' ' + esc(p.race?.name || race) + ' ' + esc(p.character_class?.name || cls) + ' · spec ' + esc(engine.specByKey[state.specGuess]?.name || sp.name) + (state.specGuess === state.specKey ? ' <span class="muted">(read from your gear)</span>' : '');
-    note = 'Gear as of your last logout' + (state.live.fetched ? ', fetched ' + new Date(state.live.fetched).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : '') + '. Log out in game to refresh it.';
+    note = 'Snapshot from your last logout' + (state.live.fetched ? ', fetched ' + new Date(state.live.fetched).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : '') + '. Log out in game, then search again, to update it.';
     if (p.character_class?.id !== state.classId) note += ' You switched class, so this plan starts from nothing equipped.';
     if (state.live.unknown.length) note += ' <details class="more"><summary>' + state.live.unknown.length + ' item(s) scored from Blizzard stats only</summary>Not in our item database (random-suffix or very new), so only the stats Blizzard sends are counted: ' + state.live.unknown.map(esc).join(', ') + '.</details>';
   } else if (state.mode === 'sample' && state.classId === 7) {
@@ -205,16 +209,16 @@ function renderHeadline(a, gear, prof, ctx) {
   const setChips = Object.entries(sets).filter(([, k]) => k >= 2).map(([id, k]) => '<span class="chip">' + k + '× ' + esc(engine.sets[id]?.name || 'set') + '</span>').join('');
   const srcNames = SOURCES.filter(([k]) => state.sources.has(k)).map(([, l]) => l.toLowerCase()).join(', ') || 'no sources';
   const b = BADGE[prof.source];
-  let h = '<div class="eyebrow">Your best set vs what you wear</div>';
+  let h = '<div class="eyebrow">Against the gear you have on</div>';
   h += '<div class="big-num">' + (n ? n + ' upgrade' + (n === 1 ? '' : 's') : 'You are set') + '</div>';
-  h += '<p class="lead">' + (n ? 'Best set at level ' + state.level + ' from ' + esc(srcNames) + ': ' + n + ' piece' + (n === 1 ? '' : 's') + ' to get, biggest gain first.' : 'Nothing better from the sources you ticked. Tick more sources or raise the level to plan ahead.') + '</p>';
+  h += '<p class="lead">' + (n ? n + ' slot' + (n === 1 ? '' : 's') + ' can be improved at level ' + state.level + ' using ' + esc(srcNames) + '. Start at the top of the list, or follow the stops below to grab several in one trip.' : 'Every slot already holds the best piece from ' + esc(srcNames) + '. <button type="button" class="linkbtn" data-step="5">Look 5 levels ahead</button> or tick more gear sources.') + '</p>';
   h += '<div class="chips"><span class="chip gr">' + a.done + ' of ' + a.slotCount + ' slots done</span>';
   if (hitCap) h += '<span class="chip cy">Hit from gear ' + (gearHit / HIT).toFixed(1) + '% · cap ' + (hitCap.breaks[0] / HIT).toFixed(1) + '%' + (prof.base.HitRating ? ' (+' + (prof.base.HitRating / HIT) + '% racial)' : '') + '</span>';
   h += setChips + '<span class="chip badge ' + b[0] + '">' + b[1] + '</span></div>';
   // Weapon setups compared as packages
   if (a.setups.length > 1) {
     const topEp = a.setups[0].ep;
-    h += '<div class="setups"><div class="lbl">Weapon setups compared (best package each)</div>' + a.setups.map(s =>
+    h += '<div class="setups"><div class="lbl">Best weapon combo for each style</div>' + a.setups.map(s =>
       '<button type="button" class="setup' + (s.setup === ctx.setup ? ' on' : '') + '" data-setup="' + s.setup + '"><b>' + SETUPS[s.setup].label + '</b><span>' + (s.ep >= topEp - 1e-9 ? '<em class="gr">best</em>' : '−' + ((topEp - s.ep) / Math.max(topEp, 1e-6) * 100).toFixed(1) + '%') + '</span><small>' + esc([s.mh?.n, s.oh?.n].filter(Boolean).join(' + ') || 'nothing found') + '</small></button>').join('') + '</div>';
   }
   const notes = [];
@@ -228,7 +232,8 @@ function renderHeadline(a, gear, prof, ctx) {
   h += '<details class="more"><summary>Weights, caps and ' + esc(race.name) + ' racials</summary>';
   h += '<p class="small">Weights: <b>' + esc(prof.presetName) + '</b>' + (prof.file ? ' from WoWSims <code>' + esc(prof.file) + '</code>' : '') + '.' + (prof.derivation ? ' ' + esc(prof.derivation) : '') + '</p>';
   h += '<ul class="racials">' + race.racials.map(r => '<li><span class="tag ' + r.scoring + '">' + (r.scoring === 'modeled' ? 'counted' : r.scoring === 'shown' ? 'shown' : 'info') + '</span><b>' + esc(r.name) + '</b> ' + esc(r.text) + (r.how ? ' <span class="muted">' + esc(r.how) + '</span>' : '') + '</li>').join('') + '</ul></details>';
-  h += '<div class="muted small">Worked out in ' + a.ms + ' ms. <button type="button" class="linkbtn" id="share">Copy link to this plan</button></div>';
+  h += '<details class="more"><summary>What ' + esc(prof.spec?.name || 'this spec') + ' values most</summary><p class="small muted">Value of one point of each stat for your spec, from ' + (prof.source === 'fallback' ? 'our fallback weights' : 'WoWSims Forever') + '. Capped stats only count until the cap. While leveling, the order is what matters: these are level-60 values.</p>' + priorityHtml(prof) + '</details>';
+  h += '<div class="sharebar"><button type="button" class="ghost" id="share">Share this plan</button><span class="muted small">Ranked in ' + a.ms + ' ms</span></div>';
   $('headline').innerHTML = h;
 }
 function setAt(level) {
@@ -239,44 +244,44 @@ function setAt(level) {
 }
 function cell(slot, it, worn, side) {
   const have = it && worn && it.id === worn.id;
-  const lbl = SLOT_LABEL[slot] + (have ? ' · you have it' : '');
+  const lbl = SLOT_LABEL[slot] + (have ? ' · equipped' : '');
   let sub = '';
-  if (!it && slot === 'OFF_HAND' && lastA.ctx.setup === 'two') return '<div class="cell held ' + side + '"><span class="ic empty"></span><div><div class="slbl">Off hand</div><div class="muted small">Held by the two-hander</div></div></div>';
+  if (!it && slot === 'OFF_HAND' && lastA.ctx.setup === 'two') return '<div class="cell held ' + side + '"><span class="ic empty"></span><div><div class="slbl">Off hand</div><div class="muted small">Two-hander uses both hands</div></div></div>';
   if (it) sub = '<div class="src">' + esc(sourceText(it, state.faction)) + (it.rl > 1 ? ' · level ' + it.rl : '') + '</div>';
   return '<div class="cell ' + side + (have ? ' have' : it ? ' new' : '') + '">' + icon(it) + '<div class="ctext"><div class="slbl">' + lbl + '</div>' + link(it) + sub + '</div></div>';
 }
 function renderGlance() {
   const gear = lastA.gear;
-  const lv = state.level, tabs = [['now', 'Best at level ' + lv]];
+  const lv = state.level, tabs = [['now', 'Level ' + lv + ' best']];
   if (lv < 60) tabs.push(['p5', 'At level ' + Math.min(60, lv + 5)]);
   if (lv < 55) tabs.push(['p10', 'At level ' + Math.min(60, lv + 10)]);
-  tabs.push(['wear', 'What you wear']);
+  tabs.push(['wear', 'Equipped now']);
   if (!tabs.find(t => t[0] === state.tab)) state.tab = 'now';
   const set = state.tab === 'wear' ? gear : setAt(state.tab === 'p5' ? Math.min(60, lv + 5) : state.tab === 'p10' ? Math.min(60, lv + 10) : lv);
   let h = '<div class="tabs" role="tablist">' + tabs.map(([k, l]) => '<button type="button" role="tab" class="tab' + (k === state.tab ? ' on' : '') + '" data-tab="' + k + '" aria-selected="' + (k === state.tab) + '">' + l + '</button>').join('') + '</div>';
   h += '<div class="doll"><div class="col">' + LEFT.map(s => cell(s, set[s], gear[s], 'l')).join('') + '</div><div class="col">' + RIGHT.map(s => cell(s, set[s], gear[s], 'r')).join('') + '</div></div>';
   h += '<div class="wrow">' + WEAPON_ROW.map(s => cell(s, set[s], gear[s], 'w')).join('') + '</div>';
-  h += '<div class="legend"><span class="sw have"></span> you have it <span class="sw new"></span> better than what you wear</div>';
+  h += '<div class="legend"><span class="sw have"></span> already equipped <span class="sw new"></span> an upgrade</div>';
   $('glance').innerHTML = h;
   if (window.$WowheadPower?.refreshLinks) try { window.$WowheadPower.refreshLinks(); } catch {}
 }
 function renderPicks(a, gear, prof) {
   const own = ownedFor();
   const ownedRows = Object.entries(own).map(([slot, id]) => { const it = engine.items.get(+id); return it ? '<span class="chip gr">' + esc(SLOT_LABEL[slot]) + ': ' + esc(it.n) + ' <button type="button" class="x" data-unown="' + slot + '" aria-label="Undo">×</button></span>' : ''; }).join('');
-  let h = ownedRows ? '<div class="chips owned"><span class="muted small">Marked as yours:</span>' + ownedRows + '</div>' : '';
-  if (!a.picks.length) h += '<p class="muted">No upgrades from the sources you ticked.</p>';
+  let h = ownedRows ? '<div class="chips owned"><span class="muted small">You own:</span>' + ownedRows + '</div>' : '';
+  if (!a.picks.length) h += '<li class="empty"><b>Nothing to chase right now.</b> Your gear is the best the ticked sources offer at level ' + state.level + '. Try <button type="button" class="linkbtn" data-step="5">five levels ahead</button> or tick Raids, Reputation or PvP in the settings.</li>';
   h += a.picks.map((p, i) => {
     const g = GAIN[p.label];
     const pctTxt = state.level >= 60 && p.gain > 0 && a.base.ep > 0 ? '<div class="pct">+' + (p.gain / a.base.ep * 100).toFixed(1) + '%</div>' : '';
     const gets = (p.weapons ? p.items.filter(x => x.item) : [p]).map(x => '<div class="get">' + icon(x.item) + '<div>' + link(x.item) + (p.weapons ? ' <span class="muted small">' + SLOT_LABEL[x.slot] + '</span>' : '') + (x.item.set ? ' <span class="tag set">SET</span>' : '') + '<div class="src">' + esc(sourceText(x.item, state.faction)) + (x.item.rl > 1 ? ' · level ' + x.item.rl : '') + '</div></div></div>').join('');
     const repl = (p.weapons ? p.items : [p]).map(x => x.replaced ? link(x.replaced) : '<span class="muted">an empty slot</span>').join(' + ');
-    const why = p.label === 'set' ? '<p class="small setnote">On its own it is not an upgrade today; it is in your best set for the set bonus it completes.</p>' : '';
-    const alts = p.alts.length ? '<div class="alts"><div class="k">If you can\'t get it</div>' + p.alts.map((x, j) => '<div class="alt"><span class="rank">' + (j + 2) + (j ? 'rd' : 'nd') + '</span>' + icon(x.item) + '<div>' + link(x.item) + ' <span class="muted small">' + (x.behind <= 0.01 ? 'nearly as good' : x.behind <= 0.03 ? 'a fair stand-in' : 'a stopgap') + '</span><div class="src">' + esc(sourceText(x.item, state.faction)) + '</div></div></div>').join('') + '</div>' : '';
-    const ownBtn = p.weapons ? p.items.filter(x => x.item).map(x => '<button type="button" class="own" data-own="' + x.slot + ':' + x.item.id + '">I already have ' + (p.items.filter(y => y.item).length > 1 ? esc(x.item.n) : 'this') + '</button>').join('') : '<button type="button" class="own" data-own="' + p.slot + ':' + p.item.id + '">I already have this</button>';
+    const why = p.label === 'set' ? '<p class="small setnote">Alone it adds nothing yet; it earns its place by completing a set bonus with your other best pieces.</p>' : '';
+    const alts = p.alts.length ? '<div class="alts"><div class="k">Backups</div>' + p.alts.map((x, j) => '<div class="alt"><span class="rank">' + (j + 2) + (j ? 'rd' : 'nd') + '</span>' + icon(x.item) + '<div>' + link(x.item) + ' <span class="muted small">' + (x.behind <= 0.01 ? 'almost the same' : x.behind <= 0.03 ? 'close behind' : 'fallback') + '</span><div class="src">' + esc(sourceText(x.item, state.faction)) + '</div></div></div>').join('') + '</div>' : '';
+    const ownBtn = p.weapons ? p.items.filter(x => x.item).map(x => '<button type="button" class="own" data-own="' + x.slot + ':' + x.item.id + '">✓ I own ' + (p.items.filter(y => y.item).length > 1 ? esc(x.item.n) : 'this') + '</button>').join('') : '<button type="button" class="own" data-own="' + p.slot + ':' + p.item.id + '">✓ I own this</button>';
     return '<li class="pick g-' + g[0] + '"><div class="pslot"><span class="num">' + (i + 1) + '</span>' + (p.weapons ? 'Weapons' : SLOT_LABEL[p.slot]) + '</div>'
-      + '<div class="pmain"><div class="k">Get this</div>' + gets + '<div class="k">In place of</div><div class="repl">' + repl + '</div>' + ownBtn + '</div>'
-      + '<div class="pwhy"><div class="k">Why</div>' + why + '<ul>' + p.why.map(w => '<li class="' + (w.good ? 'pos' : 'neg') + '">' + esc(w.text) + '</li>').join('') + '</ul>' + alts + '</div>'
-      + '<div class="pgain"><div class="glbl ' + g[0] + '">' + g[1] + '</div>' + pctTxt + '<div class="muted tiny">on its own, today</div></div></li>';
+      + '<div class="pmain"><div class="k">Upgrade</div>' + gets + '<div class="k">Replaces</div><div class="repl">' + repl + '</div>' + ownBtn + '</div>'
+      + '<div class="pwhy"><div class="k">What changes</div>' + why + '<ul>' + p.why.map(w => '<li class="' + (w.good ? 'pos' : 'neg') + '">' + esc(w.text) + '</li>').join('') + '</ul>' + alts + '</div>'
+      + '<div class="pgain"><div class="glbl ' + g[0] + '">' + g[1] + '</div>' + pctTxt + '<div class="muted tiny">swapped in alone</div></div></li>';
   }).join('');
   $('picks').innerHTML = h;
 }
@@ -335,10 +340,60 @@ function bind() {
     else if (b.dataset.tab) { state.tab = b.dataset.tab; renderGlance(); }
     else if (b.dataset.own) { const [slot, id] = b.dataset.own.split(':'); const k = charKey(); owned[k] = {...(owned[k] || {}), [slot]: +id}; localStorage.setItem(LS, JSON.stringify(owned)); rerender(); }
     else if (b.dataset.unown) { const k = charKey(); if (owned[k]) delete owned[k][b.dataset.unown]; localStorage.setItem(LS, JSON.stringify(owned)); rerender(); }
-    else if (b.id === 'share') { navigator.clipboard?.writeText(shareUrl()).then(() => { b.textContent = 'Link copied'; }, () => { b.textContent = shareUrl(); }); }
+    else if (b.id === 'share') { sharePlan(b); }
+    else if (b.dataset.jumpTop) { window.scrollTo({top: 0, behavior: 'smooth'}); }
     else if (b.classList.contains('more-rows')) { const d = b.closest('details'); d.querySelector('.tbl').innerHTML = slotTable(lastA.a.rankings[+d.dataset.i], true); }
   });
   $('slots').addEventListener('toggle', e => { const d = e.target; if (d.open && !d.dataset.done) { d.querySelector('.tbl').innerHTML = slotTable(lastA.a.rankings[+d.dataset.i]); d.dataset.done = 1; if (window.$WowheadPower?.refreshLinks) try { window.$WowheadPower.refreshLinks(); } catch {} } }, true);
+}
+async function sharePlan(b) {
+  const url = shareUrl(); const sp = engine.specByKey[state.specKey];
+  const title = (state.mode === 'live' && state.live ? state.live.profile.name + ': ' : '') + sp.name + ' ' + CLASSES[state.classId].name + ' upgrades at level ' + state.level;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({title, url}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied ✓'; setTimeout(() => { b.textContent = 'Share this plan'; }, 2500); }
+  catch { prompt('Copy this link', url); }
+}
+// ---------- where to go next ----------
+const GAIN_ORDER = ['big', 'up', 'small', 'set'];
+function renderRoute(a) {
+  const {ranked, loose} = stops(a.picks, state.faction, state.sources, a.base.ep);
+  const card = $('routeCard');
+  if (!ranked.length && !loose.length) { card.hidden = true; return; }
+  card.hidden = false;
+  const row = r => '<li class="srow">' + icon(r.item) + '<div class="ctext">' + link(r.item) + ' <span class="muted small">' + esc(SLOT_LABEL[r.slot]) + '</span><div class="src">' + esc(r.what[0].toUpperCase() + r.what.slice(1)) + (r.item.rl > 1 ? ' · level ' + r.item.rl : '') + '</div></div><span class="glbl ' + r.label + '">' + GAIN[r.label][1] + '</span></li>';
+  let h = ranked.map((st, i) => {
+    const best = GAIN_ORDER.find(g => st.rows.some(r => r.label === g));
+    const kinds = st.kinds.filter(k => k !== 'random').map(k => '<span class="tag k-' + k + '">' + KIND_INFO[k].label + '</span>').join('');
+    return '<li class="stop' + (i < 3 ? ' hot' : '') + '"><div class="stop-h"><span class="num">' + (i + 1) + '</span><div><div class="stop-place">' + esc(st.place) + '</div><div class="stop-meta">' + kinds + '<span class="muted small">' + st.rows.length + ' upgrade' + (st.rows.length === 1 ? '' : 's') + (st.big ? ' · ' + st.big + ' big' : '') + (st.sure ? ' · guaranteed' : ' · random drop') + '</span></div></div>' + (i < 3 ? '<span class="first">Do first</span>' : '') + '</div><ul class="srows">' + st.rows.map(row).join('') + '</ul></li>';
+  }).join('');
+  const lr = loose.flatMap(st => st.rows);
+  if (lr.length) h += '<li class="stop loose"><details><summary><b>No fixed spot</b> <span class="muted small">' + lr.length + ' piece' + (lr.length === 1 ? '' : 's') + ' with no listed source, usually world drops or the auction house</span></summary><ul class="srows">' + lr.map(row).join('') + '</ul></details></li>';
+  $('stops').innerHTML = h;
+}
+// ---------- enchants ----------
+function renderEnchants() {
+  const card = $('enchCard'); if (!lastA) return;
+  if (!enchants) { card.hidden = false; $('ench').innerHTML = '<p class="muted small">Loading enchants…</p>'; return; }
+  const {a, prof, ctx} = lastA;
+  const rows = enchantPicks(engine, enchants, a.best.set, prof, {classId: state.classId, setup: ctx.setup, level: state.level});
+  if (!rows.length) { card.hidden = true; return; }
+  card.hidden = false;
+  const enLink = en => '<a class="iname q' + (en.q || 1) + '" href="https://www.wowhead.com/forever/' + (en.item && !/^Enchant /.test(en.n) ? 'item=' + en.item : 'spell=' + en.sp) + '" target="_blank" rel="noopener" data-wh-rename-link="false" data-wh-icon-added="true">' + esc(enchantShort(en)) + '</a>';
+  const enIcon = en => en.ic ? '<img class="ic q' + (en.q || 1) + '" src="https://wow.zamimg.com/images/wow/icons/medium/' + esc(en.ic) + '.jpg" alt="" loading="lazy" width="36" height="36">' : '<span class="ic none"></span>';
+  let h = '<p class="hint">' + (state.level < 60 ? 'Only enchants with a formula at or below level ' + state.level + ' are shown (formula levels from WoWSims). ' : '') + 'Each is tried on your best piece for that slot, so hit caps still apply. ' + (state.level >= 60 ? 'Percentages are the score gain on the whole set.' : 'While leveling, read the order, not the size.') + '</p>';
+  h += '<div class="egrid">' + rows.map(r => {
+    const [b, alt] = r.rows;
+    return '<div class="ench"><div class="slbl">' + esc(SLOT_LABEL[r.slot]) + '</div><div class="get">' + enIcon(b.en) + '<div>' + enLink(b.en) + (state.level >= 60 ? ' <span class="gr small">+' + (b.gain / Math.max(r.base, 1e-6) * 100).toFixed(1) + '%</span>' : '') + '<div class="src">' + esc(enchantSource(b.en, state.faction)) + '</div></div></div>' + (alt ? '<div class="ealt muted small">or ' + enLink(alt.en) + ' · ' + esc(enchantSource(alt.en, state.faction)) + '</div>' : '') + '</div>';
+  }).join('') + '</div>';
+  $('ench').innerHTML = h;
+  if (window.$WowheadPower?.refreshLinks) try { window.$WowheadPower.refreshLinks(); } catch {}
+}
+// Highlight the section in view in the jump bar.
+function watchJump() {
+  if (!('IntersectionObserver' in window)) return;
+  const links = [...document.querySelectorAll('#jump a[href^="#"]')];
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id)); }, {rootMargin: '-45% 0px -50% 0px'});
+  links.forEach(l => { const t = document.querySelector(l.getAttribute('href')); if (t) io.observe(t); });
 }
 function shareUrl() {
   const q = new URLSearchParams();
@@ -350,7 +405,7 @@ function shareUrl() {
 
 (async function main() {
   try { await loadData(); } catch (e) { status('Could not load data: ' + e.message, true); return; }
-  bind();
+  bind(); watchJump();
   const q = new URLSearchParams(location.search);
   const c = q.get('c');
   // Sample first (instant), then apply URL choices.
