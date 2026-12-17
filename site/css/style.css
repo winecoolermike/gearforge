@@ -211,3 +211,6 @@ li.empty{list-style:none;padding:12px;border:1px dashed var(--line);border-radiu
 .view[hidden]{display:none}
 @media(max-width:640px){.bis-tbl thead{display:none}.bis-tbl tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.bis-tbl td{display:block;border:0;padding:2px 0}}
 
+.ghost-link{margin-left:auto;color:var(--cy);font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--cy);border-radius:999px;padding:8px 14px}
+@media(max-width:640px){.ghost-link{margin-left:0}}
+.get.owned{opacity:.6}

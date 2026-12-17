@@ -233,7 +233,7 @@ function renderHeadline(a, gear, prof, ctx) {
   h += '<p class="small">Weights: <b>' + esc(prof.presetName) + '</b>' + (prof.file ? ' from WoWSims <code>' + esc(prof.file) + '</code>' : '') + '.' + (prof.derivation ? ' ' + esc(prof.derivation) : '') + '</p>';
   h += '<ul class="racials">' + race.racials.map(r => '<li><span class="tag ' + r.scoring + '">' + (r.scoring === 'modeled' ? 'counted' : r.scoring === 'shown' ? 'shown' : 'info') + '</span><b>' + esc(r.name) + '</b> ' + esc(r.text) + (r.how ? ' <span class="muted">' + esc(r.how) + '</span>' : '') + '</li>').join('') + '</ul></details>';
   h += '<details class="more"><summary>What ' + esc(prof.spec?.name || 'this spec') + ' values most</summary><p class="small muted">Value of one point of each stat for your spec, from ' + (prof.source === 'fallback' ? 'our fallback weights' : 'WoWSims Forever') + '. Capped stats only count until the cap. While leveling, the order is what matters: these are level-60 values.</p>' + priorityHtml(prof) + '</details>';
-  h += '<div class="sharebar"><button type="button" class="ghost" id="share">Share this plan</button><span class="muted small">Ranked in ' + a.ms + ' ms</span></div>';
+  h += '<div class="sharebar"><button type="button" class="ghost" id="share">Share this plan</button><a class="small" href="bis/' + state.specKey.split('/')[1] + '-' + CLASSES[state.classId].name.toLowerCase() + '/">Level 60 ' + esc((prof.spec?.name || '') + ' ' + CLASSES[state.classId].name) + ' BiS list →</a><span class="muted small">Ranked in ' + a.ms + ' ms</span></div>';
   $('headline').innerHTML = h;
 }
 function setAt(level) {
