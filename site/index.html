@@ -47,7 +47,7 @@
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Requires JavaScript",
       "image": "https://mynextupgrade.com/img/og-image.png",
-      "description": "Pick a race, class, spec and level to see WoW Forever gear upgrades ranked biggest gain first, plus a BiS, Great, Good and Option list for every slot, scored with WoWSims Forever stat weights.",
+      "description": "Look up your character or pick a race, class, spec and level to see WoW Forever gear upgrades ranked biggest gain first, plus a BiS, Great, Good and Option list for every slot, scored with WoWSims Forever stat weights.",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
       "isAccessibleForFree": true
     },
@@ -59,7 +59,7 @@
         {"@type": "Question", "name": "Which classes and specs are covered?", "acceptedAnswer": {"@type": "Answer", "text": "All 9 WoW Forever classes and all 27 specs, for all 10 races on both Alliance and Horde. For example you can open an Elemental Shaman BiS list, a Fury Warrior BiS list or a Holy Priest BiS list, and items are filtered by the armor, weapons and faction your character can use."}},
         {"@type": "Question", "name": "How are items scored?", "acceptedAnswer": {"@type": "Answer", "text": "Each stat is worth what the open-source WoWSims Forever simulator measured for your spec. Hit and expertise count only up to their caps, set bonuses count by the pieces you wear, and racial bonuses such as Dwarf hit are included. Specs that WoWSims has not simulated yet use clearly labelled fallback weights."}},
         {"@type": "Question", "name": "Can I see BiS gear while leveling, or pre-raid BiS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Set any level from 1 to 60 and the slot-by-slot rankings only show items that level can use, including gear with no level requirement, so you get leveling BiS by level. At level 60 the top of each list before raid gear is your pre-raid BiS."}},
-        {"@type": "Question", "name": "Can I look up my own character?", "acceptedAnswer": {"@type": "Answer", "text": "Live character lookup from Blizzard is coming soon. Until then you can start from the sample Dwarf shaman or from a fresh character with nothing equipped, and pick any class, spec and level yourself."}},
+        {"@type": "Question", "name": "Can I look up my own character?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type your character's first name and surname, pick US or EU and press Find my upgrades. MyNextUpgrade reads your level, class, race and equipped gear from Blizzard (as of your last logout) and plans from there. You can also try the sample character or start a fresh character of any class."}},
         {"@type": "Question", "name": "Is MyNextUpgrade free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, has no ads and needs no sign-in. MyNextUpgrade is a fan-made tool and is not affiliated with Blizzard Entertainment."}}
       ]
     }
@@ -73,72 +73,76 @@
 <body>
 <header class="top">
   <div class="brand"><span class="logo" aria-hidden="true">⚒</span><span>MyNext<b>Upgrade</b></span></div>
-  <h1 class="tag h1">WoW Forever upgrade finder &amp; BiS list</h1>
-  <p class="intro">MyNextUpgrade shows your next WoW Forever upgrades, biggest gain first, with the reason for each. Pick any race, class, spec and level from 1 to 60 to see a slot-by-slot BiS list ranked for your spec. Free, no ads, no sign-in.</p>
+  <h1 class="h1">WoW Forever upgrade finder &amp; BiS list</h1>
+  <p class="intro">Type your character's name: we read what you wear from Blizzard, build the best set you can get at your level, and list what to get first, each with a plain reason. Free, no ads, no sign-in.</p>
 </header>
 
 <main>
-  <section class="card" id="explore">
-    <h2>Pick a character</h2>
-    <p class="hint">Choose a faction, race, class and spec to see what to wear. Start from the sample Dwarf shaman's gear, or from nothing (a fresh character).</p>
-    <div class="seg" role="group" aria-label="Faction">
-      <button type="button" class="segbtn" data-faction="1">Alliance</button>
-      <button type="button" class="segbtn" data-faction="2">Horde</button>
-    </div>
-    <div class="row">
-      <label>Race <select id="race"></select></label>
-      <label>Class <select id="cls"></select></label>
-    </div>
-    <div class="row">
-      <label>Spec <select id="spec"></select></label>
-      <label>Weight set <select id="preset"></select></label>
-    </div>
-    <div class="row">
-      <label>Level <input id="level" type="number" min="1" max="60" inputmode="numeric" value="21"></label>
-      <label>Start from <select id="gearMode"><option value="sample">Sample Dwarf shaman gear</option><option value="empty">Nothing equipped</option></select></label>
-    </div>
-    <div id="status" class="status" role="status"></div>
-  </section>
-
-  <section class="card" id="lookup">
-    <h2>Look up your character <span class="chip go">Coming soon</span></h2>
+  <section class="card lookup" id="lookup">
     <form id="lookupForm" autocomplete="off">
-      <div class="row">
-        <label>Region
-          <select id="region"><option value="us">Americas</option><option value="eu">Europe</option><option value="kr">Korea</option><option value="tw">Taiwan</option></select>
-        </label>
-      </div>
-      <div class="row">
-        <label>First name <input id="first" placeholder="e.g. Sample" autocapitalize="words"></label>
-        <label>Surname <input id="surname" placeholder="e.g. Stormcaller" autocapitalize="words"></label>
-      </div>
-      <p class="hint" id="liveNote">Live lookup from Blizzard is coming soon. WoW Forever has no realms: characters are found by first name + surname per region, from level 10, after you log out.</p>
-      <div class="btns"><button type="submit" class="primary" id="lookupBtn">Look up</button></div>
-      <div id="lookupStatus" class="status" role="status"></div>
+      <label class="namef">Character name and surname <input id="charName" placeholder="e.g. Maddog Mitch" autocapitalize="words" spellcheck="false" enterkeyhint="search"></label>
+      <div class="regionf"><span class="lbl-t">Region</span><div class="seg" role="group" aria-label="Region"><button type="button" class="segbtn on" data-region="us">US</button><button type="button" class="segbtn" data-region="eu">EU</button></div></div>
+      <button type="submit" class="primary find" id="findBtn">Find my upgrades</button>
     </form>
+    <div id="lookupStatus" class="status" role="status"></div>
+    <p class="hint">Read live from Blizzard as of your last logout; characters show up from level 10. Nothing is stored. No character? <button type="button" class="linkbtn" id="trySample">Try the sample</button> or <button type="button" class="linkbtn" id="tryFresh">plan a fresh character</button>.</p>
   </section>
 
-  <section id="results" hidden>
-    <section class="card summary" id="summary"></section>
+  <div class="layout">
+    <aside class="side">
+      <section class="card ctl">
+        <div id="who" class="who"></div>
+        <div id="controls"></div>
+      </section>
+    </aside>
 
-    <section class="card">
-      <h2>What to get, <span class="cy">biggest gain first</span></h2>
-      <p class="hint" id="picksHint"></p>
-      <ol class="picks" id="picks"></ol>
-    </section>
+    <div class="mainc" id="results" hidden>
+      <section class="card headline" id="headline"></section>
 
-    <section class="card">
-      <h2>Slot by slot <span class="cy">BiS list</span></h2>
-      <p class="hint">Everything your level can use, ranked for your spec. <b class="t-bis">BiS</b> is the top pick (or within 0.5%), <b class="t-great">Great</b> within 2%, <b class="t-good">Good</b> within 5%, <b class="t-opt">Option</b> the rest. Tap a slot to open it.</p>
-      <label class="inline"><input type="checkbox" id="showNoReq" checked> Include gear with no level requirement (up to 10 item levels above you)</label>
-      <div id="slots"></div>
-    </section>
+      <section class="card">
+        <h2>Your set <span class="cy">at a glance</span></h2>
+        <div id="glance"></div>
+      </section>
 
-    <section class="card">
-      <h2>What you wear</h2>
-      <ul class="worn" id="worn"></ul>
-      <div id="setsBox"></div>
-    </section>
+      <section class="card">
+        <h2>What to get, <span class="cy">biggest gain first</span></h2>
+        <p class="hint">Your best whole set, one card per slot. The label on the right is what that one piece adds if you swap it in today and change nothing else. Mark a piece as yours and the plan is rebuilt around it.</p>
+        <ol class="picks" id="picks"></ol>
+      </section>
+
+      <section class="card">
+        <h2>Everything for your spec, <span class="cy">slot by slot</span></h2>
+        <p class="hint">Every piece your level can get from the sources you ticked, ranked for your spec with the rest of your best set around it. <b class="t-bis">BiS</b> is the best (or tied), <b class="t-great">Great</b> is within 1% of your total, <b class="t-good">Good</b> within 2.5%, <b class="t-option">Option</b> further back. Open a slot to see the list.</p>
+        <div id="slots"></div>
+      </section>
+
+      <section class="card" id="unlocksCard" hidden>
+        <h2>Unlocking in your <span class="cy">next 5 levels</span></h2>
+        <p class="hint">Pieces in your best set five levels from now that you can't wear yet. Handy before you spend gold on a slot.</p>
+        <div id="unlocks" class="ugrid"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="info">
+  <section class="card how">
+    <h2>How it scores</h2>
+    <ul>
+      <li>Every stat is worth what the open-source <a href="https://github.com/wowsims/forever">WoWSims Forever</a> simulator measured for your spec at level 60. 17 of the 27 specs use WoWSims weights; the other 10 (mage, warlock, holy and protection paladin, restoration shaman and druid) use <b class="go">fallback weights, not simulated</b>, and the page always says which one you are looking at.</li>
+      <li>Your gear is scored as a whole set: hit counts only up to your cap, set bonuses count by pieces worn, and racials such as Dwarf hit are included. Each upgrade is picked with the rest of your best set around it.</li>
+      <li>Weapons are compared as packages: a two-hander against one-hand + shield, one-hand + off-hand, or dual wield where your class and level allow it.</li>
+    </ul>
+    <h2>What it doesn't do (yet)</h2>
+    <ul>
+      <li>No enchants, talents or random-suffix stats. Damage procs are not valued; stat procs are averaged by uptime.</li>
+      <li>Below level 60 it still uses level-60 stat values, so read gains as a ranking, not exact damage.</li>
+      <li>No drop chances or auction house prices yet. Your spec is read from your gear, since Blizzard's talent data is not passed through yet; pick another spec if it's wrong.</li>
+    </ul>
+    <h2>Where the data comes from</h2>
+    <ul>
+      <li>Your character: Blizzard's Battle.net API, as of your last logout, through our own small server. Nothing is saved.</li>
+      <li>Items, sources, stat weights and set bonuses: WoWSims Forever (MIT licence). Item tooltips and icons: Wowhead.</li>
+    </ul>
   </section>
 
   <section class="card about" id="about">
@@ -151,32 +155,20 @@
       <h3>How are items scored?</h3>
       <p>Each stat is worth what the open-source <a href="https://github.com/wowsims/forever">WoWSims Forever</a> simulator measured for your spec. Hit and expertise count only up to their caps, set bonuses count by the pieces you wear, and racial bonuses such as Dwarf hit are included. Specs that WoWSims has not simulated yet use clearly labelled fallback weights.</p>
       <h3>Can I see BiS gear while leveling, or pre-raid BiS?</h3>
-      <p>Yes. Set any level from 1 to 60 and the slot-by-slot rankings only show items that level can use, including gear with no level requirement, so you get leveling BiS by level. At level 60 the top of each list before raid gear is your pre-raid BiS.</p>
+      <p>Yes. Set any level from 1 to 60 and the slot-by-slot rankings only show items that level can use, including gear with no level requirement, so you get leveling BiS by level. At level 60, untick Raids to see your pre-raid BiS.</p>
       <h3>Can I look up my own character?</h3>
-      <p>Live character lookup from Blizzard is coming soon. Until then you can start from the sample Dwarf shaman or from a fresh character with nothing equipped, and pick any class, spec and level yourself.</p>
+      <p>Yes. Type your character's first name and surname, pick US or EU and press Find my upgrades. MyNextUpgrade reads your level, class, race and equipped gear from Blizzard (as of your last logout) and plans from there. You can also try the sample character or start a fresh character of any class.</p>
       <h3>Is MyNextUpgrade free?</h3>
       <p>Yes. It is free, has no ads and needs no sign-in. MyNextUpgrade is a fan-made tool and is not affiliated with Blizzard Entertainment.</p>
     </div>
   </section>
-
-  <section class="card how">
-    <h2>How the score works</h2>
-    <ul>
-      <li>Each stat is worth what the open-source <a href="https://github.com/wowsims/forever">WoWSims Forever</a> simulator measured for your spec at level 60. 17 of the 27 specs have WoWSims weights. The other 10 (mage, warlock, holy and protection paladin, restoration shaman and druid) use <b class="go">fallback weights, not simulated</b>, built from WoWSims numbers and Wowhead's stat guides; the page always says which you are looking at.</li><li>Below 60 we still use level-60 values, so read the numbers as a ranking, not exact damage.</li>
-      <li>Hit and expertise count only up to the caps WoWSims sets for your spec (for example 17% spell hit, 8% melee hit, 6.5% expertise); past a soft cap they count at WoWSims' lower value. Racial hit (Dwarf) counts toward the cap. Hit from talents is not read yet.</li><li>Your race is applied where it changes the ranking (Dwarf hit, Human spirit, Orc Blood Fury, Tauren health); other racials are listed for info.</li>
-      <li>Set bonuses count by how many pieces you wear. Simple stat bonuses are added to the score; special effects are listed but not scored yet.</li>
-      <li>Weapon damage per second is valued for specs where the simulator gives it a weight. Stat procs and on-use trinkets are averaged by uptime (an estimate). Damage procs are not scored yet.</li>
-      <li>Enchants, random-suffix greens ("of the Eagle") and talents are not included yet.</li>
-    </ul>
-  </section>
+  </div>
 </main>
 
 <footer>
   <p>Character data: <a href="https://develop.battle.net/">Blizzard Battle.net API</a>. World of Warcraft and Blizzard are trademarks of Blizzard Entertainment, Inc. MyNextUpgrade is a fan site and is not affiliated with Blizzard.</p>
-  <p>Race and class combinations: Blizzard. Racials: Wowhead and WoWSims. Fallback stat priorities: Wowhead WoW Forever stat guides.</p>
-  <p>Items, sources, stat weights and set bonuses: <a href="https://github.com/wowsims/forever">WoWSims Forever</a> (MIT licence), data version <span id="dataVer">…</span>.</p>
-  <p>Tooltips and item icons: <a href="https://www.wowhead.com/forever">Wowhead</a>.</p>
-  <p class="small">MyNextUpgrade stores nothing about you. Free, no ads, no sign-in.</p>
+  <p>Items, sources, stat weights and set bonuses: <a href="https://github.com/wowsims/forever">WoWSims Forever</a> (MIT licence), data version <span id="dataVer">…</span>. Race and class combinations: Blizzard. Racials: Wowhead and WoWSims. Fallback stat priorities: Wowhead WoW Forever stat guides. Tooltips and item icons: <a href="https://www.wowhead.com/forever">Wowhead</a>.</p>
+  <p class="small">MyNextUpgrade stores nothing about you (items you mark as yours stay in your own browser). Free, no ads, no sign-in.</p>
 </footer>
 <script type="module" src="js/app.js"></script>
 </body>

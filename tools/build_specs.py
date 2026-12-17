@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build site/data/specs.json and site/data/races.json for GearForge.
+"""Build site/data/specs.json and site/data/races.json for MyNextUpgrade.
 
 * Simulated weights: copied exactly from WoWSims Forever (MIT) presets.ts / feral_ep.ts / ep.ts.
 * Hit and expertise caps: copied from each WoWSims spec.ts (statCaps + softCapBreakpoints).
@@ -201,7 +201,7 @@ races = [
  {'key': 'nightelf', 'name': 'Night Elf', 'blizzardId': 4, 'faction': 1, 'classes': [11, 3, 5, 4, 1],
   'racials': [I('Quickness', 'Dodge +1%, movement speed +2% (same with every item, so no ranking change).'), I("Elune's Light", 'Critical chance +10% for 15 sec.'), I('Shadowmeld', 'Slip into the shadows.'), I('Wisp Spirit', 'Faster as a wisp when dead.')], 'effects': {}},
  {'key': 'gnome', 'name': 'Gnome', 'blizzardId': 7, 'faction': 1, 'classes': [8, 5, 4, 9, 1],
-  'racials': [I('Expansive Mind', 'Max mana +5% (priest, mage, warlock) or max rage/energy +5%. GearForge weights do not value mana directly, so not scored.'), I('Eureka!', 'Reduced cost and +10% damage for 8 sec.'), I('Escape Artist', 'Escape roots and snares.'), I('Engineering Specialization', 'More reliable engineering devices.')], 'effects': {}},
+  'racials': [I('Expansive Mind', 'Max mana +5% (priest, mage, warlock) or max rage/energy +5%. MyNextUpgrade weights do not value mana directly, so not scored.'), I('Eureka!', 'Reduced cost and +10% damage for 8 sec.'), I('Escape Artist', 'Escape roots and snares.'), I('Engineering Specialization', 'More reliable engineering devices.')], 'effects': {}},
  {'key': 'highorder', 'name': 'High Order Skyborne', 'blizzardId': 95, 'faction': 1, 'classes': [11, 3, 8, 4, 1],
   'racials': [I('Wind Blessed', 'Melee, ranged and casting haste +2% (same with every item, so no ranking change).'), I('Elemental Insight', 'Damage vs Elementals +5%.'), I('Read Leyline', 'Health and mana regeneration +50% for 15 sec (100% when Attuned).'), I('Walk on Air', 'Glide for 10 sec.')], 'effects': {}},
  {'key': 'orc', 'name': 'Orc', 'blizzardId': 2, 'faction': 2, 'classes': [3, 8, 4, 7, 9, 1],
