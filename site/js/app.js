@@ -1,4 +1,4 @@
-import { Engine, SLOTS, SLOT_LABEL, CLASSES, gearFromBlizzard } from './engine.js';
+import { Engine, SLOTS, SLOT_LABEL, CLASSES, STAT_LABEL, gearFromBlizzard } from './engine.js';
 import { Planner, LEFT, RIGHT, WEAPON_ROW, SETUPS, SOURCES, setupsFor, setupOfGear, dualAt, sourceText, ARMOR_NAME } from './planner.js';
 import { WORKER_URL } from './config.js';
 import { stops, KIND_INFO, enchantPicks, enchantSource, enchantShort, priorityHtml } from './extras.js';
@@ -6,8 +6,9 @@ import { stops, KIND_INFO, enchantPicks, enchantSource, enchantShort, priorityHt
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Our own icon when the item data has one; otherwise Wowhead's tooltip script adds a small icon to the link.
-const icon = it => it && it.ic ? '<img class="ic q' + (it.q || 1) + '" src="https://wow.zamimg.com/images/wow/icons/medium/' + esc(it.ic) + '.jpg" alt="" loading="lazy" width="36" height="36">' : it && !it.fromBlizzard ? '<span class="ic none"></span>' : '<span class="ic empty"></span>';
-const link = it => !it ? '<span class="muted">Empty</span>' : it.fromBlizzard ? '<span class="iname q' + (it.q || 1) + '">' + esc(it.n) + '</span>'
+// Our own icon when the item data has one; otherwise Wowhead's tooltip script adds a small icon to the link.
+const icon = it => it && it.ic ? '<img class="ic q' + (it.q ?? 1) + '" src="https://wow.zamimg.com/images/wow/icons/medium/' + esc(it.ic) + '.jpg" alt="" loading="lazy" width="36" height="36">' : it ? '<span class="ic none"></span>' : '<span class="ic empty"></span>';
+const link = it => !it ? '<span class="muted">Empty</span>'
   : '<a class="iname q' + it.q + '" href="https://www.wowhead.com/forever/item=' + it.id + '" target="_blank" rel="noopener" data-wh-rename-link="false"' + (it.ic ? ' data-wh-icon-added="true"' : '') + '>' + esc(it.n) + '</a>';
 const BADGE = {sim: ['sim', 'Simulated by WoWSims'], preset: ['preset', 'WoWSims preset weights'], fallback: ['fallback', 'Fallback weights, not simulated']};
 const GAIN = {big: ['big', 'Big upgrade'], up: ['up', 'Upgrade'], small: ['small', 'Small upgrade'], set: ['set', 'Only with the set']};
@@ -90,17 +91,27 @@ async function lookup(region, rawName) {
   } catch (e) { status(e.message, true); }
   finally { $('findBtn').disabled = false; }
 }
+// Real spec from Blizzard's talents (tree with the most points). Null when talents are missing or nothing is spent.
+function specFromTalents(classId, specs) {
+  const primary = specs?.primary?.name; if (!primary) return null;
+  return engine.specList(classId).find(s => s.name.toLowerCase() === primary.toLowerCase())?.key || null;
+}
+function talentText(specs) {
+  if (!specs?.points?.length) return '';
+  return specs.points.join('/');
+}
 function applyCharacter(j, {region, slug, isSample}) {
   const p = j.profile;
   const {gear, unknown} = gearFromBlizzard(engine, j.equipment);
   state.mode = isSample ? 'sample' : 'live';
-  state.live = isSample ? null : {slug, profile: p, gear, unknown, fetched: j.fetched};
+  state.live = isSample ? null : {slug, profile: p, gear, unknown, fetched: j.fetched, specs: j.specializations || null};
   state.region = region || state.region;
   state.classId = p.character_class?.id || state.classId;
   state.level = Math.min(60, Math.max(1, p.level || state.level));
   state.faction = p.faction?.type === 'HORDE' ? 2 : 1;
   state.raceKey = raceKeyFromBlizzard(p.race) || engine.racesFor(state.faction, state.classId)[0].key;
-  state.specKey = guessSpec(state.classId, gear); state.specGuess = state.specKey; state.setIdx = 0;
+  const talentSpec = isSample ? null : specFromTalents(state.classId, j.specializations);
+  state.specKey = talentSpec || guessSpec(state.classId, gear); state.specGuess = state.specKey; state.specFromTalents = !!talentSpec; state.setIdx = 0;
   state.setup = setupOfGear(gear, state.classId, state.level);
   state.tab = 'now';
   if (isSample) state.sampleGear = gear;
@@ -188,8 +199,12 @@ function renderWho(gear, prof) {
   let who, note = '';
   if (state.mode === 'live' && state.live) {
     const p = state.live.profile;
-    who = '<b>' + esc(p.name + ' ' + (p.surname || '')) + '</b> · level ' + p.level + ' ' + esc(p.race?.name || race) + ' ' + esc(p.character_class?.name || cls) + ' · spec ' + esc(engine.specByKey[state.specGuess]?.name || sp.name) + (state.specGuess === state.specKey ? ' <span class="muted">(read from your gear)</span>' : '');
-    note = 'Snapshot from your last logout' + (state.live.fetched ? ', fetched ' + new Date(state.live.fetched).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : '') + '. Log out in game, then search again, to update it.';
+    who = '<b>' + esc(p.name + ' ' + (p.surname || '')) + '</b> · level ' + p.level + ' ' + esc(p.race?.name || race) + ' ' + esc(p.character_class?.name || cls) + ' · spec ' + esc(engine.specByKey[state.specGuess]?.name || sp.name) + (state.specFromTalents ? ' <span class="muted">(from your talents' + (talentText(state.live.specs) ? ' ' + esc(talentText(state.live.specs)) : '') + ')</span>' : state.specGuess === state.specKey ? ' <span class="muted">(read from your gear)</span>' : '');
+    const ll = p.last_login_timestamp ? new Date(p.last_login_timestamp).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : '';
+    note = ll ? 'Snapshot from your last logout, ' + ll + '.' : 'Snapshot from your last logout' + (state.live.fetched ? ' (checked ' + new Date(state.live.fetched).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) + ')' : '') + '.';
+    note += ' Log out in game, then search again, to update it.';
+    if (p.equipped_item_level) note += ' Equipped item level ' + p.equipped_item_level + '.';
+    if (state.live.specs?.tree_names?.length && state.live.specs.points.some(x => x > 0)) note += ' Talents: ' + state.live.specs.tree_names.map((n, i) => esc(n) + ' ' + state.live.specs.points[i]).join(' / ') + '.';
     if (p.character_class?.id !== state.classId) note += ' You switched class, so this plan starts from nothing equipped.';
     if (state.live.unknown.length) note += ' <details class="more"><summary>' + state.live.unknown.length + ' item(s) scored from Blizzard stats only</summary>Not in our item database (random-suffix or very new), so only the stats Blizzard sends are counted: ' + state.live.unknown.map(esc).join(', ') + '.</details>';
   } else if (state.mode === 'sample' && state.classId === 7) {
@@ -226,7 +241,7 @@ function renderHeadline(a, gear, prof, ctx) {
   if (CLASSES[state.classId].armor40 && state.level < 40) notes.push(CLASSES[state.classId].name + 's learn ' + ARMOR_NAME[CLASSES[state.classId].armor40] + ' at level 40; until then ' + ARMOR_NAME[planner.maxArmor(state.classId, state.level)] + ' and lighter is offered.');
   if (hitCap) notes.push('Hit counts only up to ' + (hitCap.breaks[0] / HIT).toFixed(1) + '%' + (hitCap.custom ? ' (your setting)' : ' (raid boss cap for your spec)') + '. Monsters near your level are easier to hit, so while leveling hit matters a bit less than shown.');
   if (prof.source === 'fallback') notes.push('<b class="go">Fallback weights, not simulated.</b> WoWSims has no weights for this spec yet, so these are built from similar specs and Wowhead\'s stat order. Treat the order as a rough guide.');
-  notes.push('Enchants, talents and random-suffix stats are not counted. Each piece is valued with the rest of your best set around it.');
+  notes.push('Enchants are not counted, and neither are talent effects. Random-suffix items you wear are scored from the stats Blizzard sends. Each piece is valued with the rest of your best set around it.');
   h += '<ul class="notes">' + notes.map(x => '<li>' + x + '</li>').join('') + '</ul>';
   const race = engine.race(state.raceKey);
   h += '<details class="more"><summary>Weights, caps and ' + esc(race.name) + ' racials</summary>';
@@ -243,14 +258,26 @@ function setAt(level) {
   const set = planner.bestSet(gear, prof, ctxFor(level)).set; tabCache.set(level, set); return set;
 }
 function cell(slot, it, worn, side) {
-  const have = it && worn && it.id === worn.id;
-  const lbl = SLOT_LABEL[slot] + (have ? ' · equipped' : '');
+  const gearAll = lastA.gear;
+  const pair = {FINGER_1: 'FINGER_2', FINGER_2: 'FINGER_1', TRINKET_1: 'TRINKET_2', TRINKET_2: 'TRINKET_1'}[slot];
+  const have = !!it && ((worn && it.id === worn.id) || (pair && gearAll[pair] && gearAll[pair].id === it.id));
+  const lbl = SLOT_LABEL[slot] + (have ? ' · you have it' : '');
   let sub = '';
   if (!it && slot === 'OFF_HAND' && lastA.ctx.setup === 'two') return '<div class="cell held ' + side + '"><span class="ic empty"></span><div><div class="slbl">Off hand</div><div class="muted small">Two-hander uses both hands</div></div></div>';
-  if (it) sub = '<div class="src">' + esc(sourceText(it, state.faction)) + (it.rl > 1 ? ' · level ' + it.rl : '') + '</div>';
+  if (it) sub = '<div class="src">' + esc(sourceText(it, state.faction)) + (it.il ? ' · item level ' + it.il : '') + (it.rl > 1 ? ' · requires ' + it.rl : '') + '</div>' + statLine(it);
   return '<div class="cell ' + side + (have ? ' have' : it ? ' new' : '') + '">' + icon(it) + '<div class="ctext"><div class="slbl">' + lbl + '</div>' + link(it) + sub + '</div></div>';
 }
+// Stats line for items scored from Blizzard's data (random-suffix or not in our database).
+function statLine(it) {
+  if (!it?.fromBlizzard) return '';
+  const parts = Object.entries(it.s || {}).filter(([k, v]) => v && k !== 'Armor').map(([k, v]) => '+' + v + ' ' + (STAT_LABEL[k] || k));
+  if (it.s?.Armor) parts.unshift(it.s.Armor + ' armor');
+  if (it.dps) parts.unshift(it.dps.toFixed(1) + ' damage per second');
+  return parts.length ? '<div class="src stats">' + esc(parts.join(', ')) + '</div>' : '';
+}
 function renderGlance() {
+  // On "What you wear", the weapons row shows what is worn, whatever setup is selected.
+
   const gear = lastA.gear;
   const lv = state.level, tabs = [['now', 'Level ' + lv + ' best']];
   if (lv < 60) tabs.push(['p5', 'At level ' + Math.min(60, lv + 5)]);

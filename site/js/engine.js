@@ -288,19 +288,56 @@ export class Engine {
   }
 }
 
-// Map a Blizzard equipment response to engine gear. Unknown items fall back to the stats Blizzard sends.
-const BLZ_STAT = {STRENGTH:'Strength',AGILITY:'Agility',STAMINA:'Stamina',INTELLECT:'Intellect',SPIRIT:'Spirit',ARMOR:'Armor',ATTACK_POWER:'AttackPower',SPELL_POWER:'SpellDamage',CRIT_RATING:'CritRating',HIT_RATING:'HitRating',HASTE_RATING:'HasteRating',MANA_REGENERATION:'MP5'};
+// Map a Blizzard equipment response to engine gear.
+// Every equipped item keeps Blizzard's own name (with its random suffix), quality, slot, inventory type and stats.
+// Items in our database add what Blizzard does not send: icon, source, set, procs, unique flag and weapon type.
+// Items not in our database (random-suffix or new) are built from Blizzard's data alone and scored from those stats.
+const BLZ_STAT = {STRENGTH:'Strength',AGILITY:'Agility',STAMINA:'Stamina',INTELLECT:'Intellect',SPIRIT:'Spirit',ARMOR:'Armor',ATTACK_POWER:'AttackPower',SPELL_POWER:'SpellDamage',SPELL_DAMAGE_DONE:'SpellDamage',BONUS_HEALING:'HealingPower',CRIT_RATING:'CritRating',HIT_RATING:'HitRating',HASTE_RATING:'HasteRating',MANA_REGENERATION:'MP5',EXPERTISE_RATING:'ExpertiseRating',DEFENSE_SKILL_RATING:'DefenseRating',DODGE_RATING:'DodgeRating',PARRY_RATING:'ParryRating',BLOCK_RATING:'BlockRating',ARMOR_PENETRATION_RATING:'ArmorPenetration',SPELL_PENETRATION:'SpellPiercing'};
+const BLZ_QUALITY = {POOR:0, COMMON:1, UNCOMMON:2, RARE:3, EPIC:4, LEGENDARY:5, ARTIFACT:6, HEIRLOOM:7};
+// Blizzard inventory_type -> wowsims item type (t) and hand type (h).
+const BLZ_INV = {HEAD:[1],NECK:[2],SHOULDER:[3],CLOAK:[4],CHEST:[5],ROBE:[5],WRIST:[6],HAND:[7],WAIST:[8],LEGS:[9],FEET:[10],FINGER:[11],TRINKET:[12],RANGED:[14],RANGEDRIGHT:[14],THROWN:[14],RELIC:[14],
+  TWOHWEAPON:[13,4],WEAPON:[13,2],WEAPONMAINHAND:[13,1],WEAPONOFFHAND:[13,3],SHIELD:[13,3],HOLDABLE:[13,3]};
+const BLZ_SLOT_TYPE = {HEAD:1,NECK:2,SHOULDER:3,BACK:4,CHEST:5,WRIST:6,HANDS:7,WAIST:8,LEGS:9,FEET:10,FINGER_1:11,FINGER_2:11,TRINKET_1:12,TRINKET_2:12,RANGED:14};
+// Weapon subclass ids (item class 2) -> wowsims weapon type.
+const BLZ_WEAPON_W = {0:1,1:1,2:2,3:3,4:4,5:4,6:6,7:9,8:9,10:8,13:3,15:2,18:2,19:5,20:3};
+const BLZ_ARMOR_A = {1:1,2:2,3:3,4:4};
 export function gearFromBlizzard(engine, equipment) {
   const gear = {}; const unknown = [];
   for (const e of equipment.equipped_items || []) {
-    const slot = e.slot?.type; if (!SLOTS.includes(slot)) continue;
-    let it = engine.items.get(e.item?.id);
-    if (!it) {
+    let slot = e.slot?.type; if (!slot) continue;
+    // Some responses name paired slots FINGER / TRINKET without a number.
+    if (slot === 'FINGER' || slot === 'TRINKET') slot = gear[slot + '_1'] ? slot + '_2' : slot + '_1';
+    if (!SLOTS.includes(slot)) continue; // shirt, tabard
+    const id = e.item?.id;
+    const db = engine.items.get(id);
+    const inv = BLZ_INV[e.inventory_type?.type];
+    const q = BLZ_QUALITY[e.quality?.type];
+    const sameName = db && (!e.name || e.name === db.n);
+    let it;
+    if (db && sameName) {
+      it = {...db};
+    } else {
+      // Not in our database, or a random-suffix version whose stats differ from the base item: use Blizzard's stats.
       const s = {}; for (const st of e.stats || []) { const k = BLZ_STAT[st.type?.type]; if (k) s[k] = (s[k] || 0) + st.value; }
-      it = {id: e.item?.id, n: e.name || ('Item ' + e.item?.id), q: 1, t: 0, il: e.level?.value || 0, rl: e.requirements?.level?.value || 0, s, fromBlizzard: true};
+      if (e.armor?.value && !s.Armor) s.Armor = e.armor.value;
+      it = {id, n: e.name || db?.n || ('Item ' + id), q: q ?? db?.q ?? 1, t: 0, il: e.level?.value || db?.il || 0, rl: e.requirements?.level?.value || 0, s, fromBlizzard: true};
+      if (db) { it.ic = db.ic; it.u = db.u; it.a = db.a; it.baseName = db.n; }
       if (e.weapon?.dps?.value) it.dps = e.weapon.dps.value;
+      if (e.unique_equipped) it.u = 1;
       unknown.push(it.n);
     }
+    if (e.name) it.n = e.name;
+    if (q != null) it.q = q;
+    if (e.level?.value) it.il = e.level.value;
+    // Slot type and weapon handedness: Blizzard's inventory type first, then our database, then the equipped slot.
+    if (inv) { it.t = inv[0]; if (inv[1]) it.h = inv[1]; }
+    else if (!it.t) it.t = db?.t || BLZ_SLOT_TYPE[slot] || (slot === 'MAIN_HAND' || slot === 'OFF_HAND' ? 13 : 0);
+    if (it.t === 13) {
+      if (!it.h && db?.h) it.h = db.h;
+      if (!it.w) it.w = db?.w || (e.inventory_type?.type === 'SHIELD' ? 7 : e.inventory_type?.type === 'HOLDABLE' ? 5 : BLZ_WEAPON_W[e.item_subclass?.id]);
+    } else if (!it.a && e.item_class?.id === 4 && BLZ_ARMOR_A[e.item_subclass?.id]) it.a = BLZ_ARMOR_A[e.item_subclass.id];
+    it.blzSlot = slot;
+    it.enchantments = (e.enchantments || []).map(x => x.display_string).filter(Boolean);
     gear[slot] = it;
   }
   return {gear, unknown};

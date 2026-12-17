@@ -1,11 +1,11 @@
-name = "gearforge-api"
+name = "mynextupgrade-api"
 main = "src/index.js"
-compatibility_date = "2026-12-01"
+compatibility_date = "2026-12-17"
 # Free Workers plan. No paid features used (no KV/D1/R2 needed; uses the built-in Cache API).
 
 [vars]
-# Only these origins can read responses from a browser. Add your custom domain later if you get one.
-ALLOWED_ORIGINS = "https://winecoolermike.github.io"
+# Only these origins can read responses from a browser.
+ALLOWED_ORIGINS = "https://mynextupgrade.com,https://www.mynextupgrade.com,https://winecoolermike.github.io"
 
 # Secrets are NOT stored here. Set them once with:
 #   npx wrangler secret put BLIZZARD_CLIENT_ID

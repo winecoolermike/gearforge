@@ -30,10 +30,23 @@ export function setupsFor(classId, level) {
   return out;
 }
 export function dualAt(classId) { return CLASSES[classId]?.dw ? (DUAL_AT[classId] || 1) : null; }
-const isTwo = i => i.t === 13 && i.h === 4;
-const isShield = i => i.t === 13 && i.w === 7;
-const isHeld = i => i.t === 13 && i.w === 5;
-const isOneWeapon = i => i.t === 13 && i.h !== 4 && i.w !== 7 && i.w !== 5;
+// Handedness. h: 1 = Main Hand (one-hand), 2 = One-Hand, 3 = Off Hand, 4 = Two-Hand (wowsims HandType, checked against Wowhead for all 1,358 weapons).
+// A weapon whose handedness is unknown is never offered as a two-hander.
+const isWeapon = i => !!i && i.t === 13;
+const isTwo = i => isWeapon(i) && i.h === 4;
+const isShield = i => isWeapon(i) && i.w === 7;
+const isHeld = i => isWeapon(i) && i.w === 5;
+const isOneWeapon = i => isWeapon(i) && (i.h === 1 || i.h === 2) && i.w !== 7 && i.w !== 5;
+// Does a worn/kept item fit the chosen setup?
+export function fitsSetup(i, slot, setup) {
+  if (!i) return true;
+  if (slot === 'MAIN_HAND') return setup === 'two' ? isTwo(i) : !isTwo(i);
+  if (slot === 'OFF_HAND') {
+    if (setup === 'two') return false;
+    return setup === 'shield' ? isShield(i) : setup === 'held' ? isHeld(i) : isWeapon(i) && !isTwo(i) && !isShield(i) && !isHeld(i);
+  }
+  return true;
+}
 export function setupOfGear(gear, classId, level) {
   const ok = setupsFor(classId, level);
   const mh = gear.MAIN_HAND, oh = gear.OFF_HAND;
@@ -60,6 +73,11 @@ export function buckets(item) {
   if (item.q === 5) return ['raid']; // legendaries come from raid content
   if (!item.src?.length) return ['world'];
   const b = new Set();
+  // PvP rewards that are also listed as a battleground quest or a battleground reputation/vendor are still PvP only,
+  // unless the item also drops from a dungeon/raid/world mob or is crafted.
+  const pvpReward = item.src.some(s => s.k === 'pvp');
+  const otherLoot = item.src.some(s => s.k === 'drop' || s.k === 'crafted');
+  if (pvpReward && !otherLoot) return ['pvp'];
   for (const s of item.src) {
     if (s.k === 'drop') b.add(s.d === 2 ? 'raid' : s.d === 1 ? 'dungeon' : 'world');
     else if (s.k === 'quest' && RAID_ZONES.has(zoneOf(s))) b.add('raid'); // raid quests (tier tokens, AQ/Naxx rewards) count as raid gear
@@ -117,6 +135,11 @@ export class Planner {
   put(gear, slot, item) {
     const g = {...gear};
     if (item) { const o = PAIR[slot]; if (o && g[o] && g[o].id === item.id && item.u) return null; }
+    if (item && PAIR[slot] && item.u && this.wornUnique && this.wornUnique.has(item.id)) {
+      // Unique-equipped and already worn in the other ring/trinket slot: it can stay there, but not be "got" again.
+      const wornHere = this.wornGear && this.wornGear[slot]?.id === item.id;
+      if (!wornHere) return null;
+    }
     g[slot] = item || undefined;
     return g;
   }
@@ -124,15 +147,11 @@ export class Planner {
 
   // Best whole set for a context: coordinate ascent over slots (handles hit caps and set bonuses).
   bestSet(gear, prof, ctx) {
+    this.wornGear = gear; this.wornUnique = new Set(SLOTS.map(s => gear[s]).filter(i => i && i.u).map(i => i.id));
     let set = {};
     for (const s of SLOTS) set[s] = gear[s];
     // Weapons must fit the chosen setup.
-    if (ctx.setup === 'two') { if (set.MAIN_HAND && !isTwo(set.MAIN_HAND)) set.MAIN_HAND = undefined; set.OFF_HAND = undefined; }
-    else {
-      if (set.MAIN_HAND && isTwo(set.MAIN_HAND)) set.MAIN_HAND = undefined;
-      const oh = set.OFF_HAND; const fits = oh && (ctx.setup === 'shield' ? isShield(oh) : ctx.setup === 'held' ? isHeld(oh) : isOneWeapon(oh));
-      if (!fits) set.OFF_HAND = undefined;
-    }
+    for (const s of ['MAIN_HAND', 'OFF_HAND']) if (!fitsSetup(set[s], s, ctx.setup)) set[s] = undefined;
     // Drop worn items the level box no longer allows (planning down) - keep them otherwise.
     for (const s of SLOTS) { const it = set[s]; if (it && !it.fromBlizzard && it.rl > ctx.level) set[s] = undefined; }
     const pools = {}; for (const s of SLOTS) pools[s] = this.pool(s, ctx);
@@ -159,7 +178,9 @@ export class Planner {
         if (ep > cur + 1e-9) { set = g; cur = ep; }
       }
     }
-    return {set, ep: cur};
+    // Final guard: the result must match the chosen weapon setup.
+    for (const s of ['MAIN_HAND', 'OFF_HAND']) if (!fitsSetup(set[s], s, ctx.setup)) set[s] = undefined;
+    return {set, ep: this.sc(set, prof)};
   }
 
   // Compare every allowed weapon setup as a whole package.
@@ -220,6 +241,7 @@ export class Planner {
       if (handled.has(s)) continue;
       const want = best.set[s], have = gear[s];
       if (!want || (have && have.id === want.id)) continue;
+      if (PAIR[s] && gear[PAIR[s]] && gear[PAIR[s]].id === want.id) continue; // already worn in the other ring/trinket slot
       if (s === 'MAIN_HAND' || s === 'OFF_HAND') {
         // Weapons as one package.
         const mhW = best.set.MAIN_HAND, ohW = best.set.OFF_HAND;
