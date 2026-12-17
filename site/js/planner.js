@@ -106,7 +106,7 @@ export class Planner {
   }
   pool(slot, ctx) {
     const group = SLOT_GROUP[slot];
-    let p = this.basePool(group, ctx).filter(i => this.armorOk(i, ctx) && (ctx.owned.has(i.id) || buckets(i).some(b => ctx.sources.has(b))));
+    let p = this.basePool(group, ctx).filter(i => this.armorOk(i, ctx) && (ctx.owned.has(i.id) || (buckets(i).some(b => ctx.sources.has(b)) && (ctx.unknown || !!i.src?.length))));
     if (slot === 'MAIN_HAND') p = p.filter(i => ctx.setup === 'two' ? isTwo(i) : !isTwo(i));
     if (slot === 'OFF_HAND') {
       if (ctx.setup === 'two') return [];

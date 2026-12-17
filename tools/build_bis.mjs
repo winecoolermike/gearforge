@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import { Engine, SLOT_LABEL, CLASSES } from '../site/js/engine.js';
 import { Planner, setupsFor, SETUPS, ARMOR_NAME } from '../site/js/planner.js';
-import { placeOf, KIND_INFO, enchantPicks, enchantSource, enchantShort, priority, esc } from '../site/js/extras.js';
+import { placeOf, KIND_INFO, enchantPicks, enchantSource, enchantShort, priority, priorityHtml, esc } from '../site/js/extras.js';
 globalThis.performance ??= { now: () => Date.now() };
 const root = new URL('../site/', import.meta.url);
 const L = n => JSON.parse(fs.readFileSync(new URL('data/' + n + '.json', root)));
@@ -99,7 +99,7 @@ function specPage(cls, sp) {
     + '<div class="seg" role="group" aria-label="Faction">' + FACTIONS.filter(([f]) => races[f]).map(([f, n], i) => '<button type="button" class="segbtn' + (i ? '' : ' on') + '" data-vfac="' + f + '">' + n + '</button>').join('') + '</div>'
     + '<a class="ghost-link" href="../../?class=' + cls.id + '&amp;spec=' + sp.key.split('/')[1] + '&amp;level=60&amp;gear=empty">Plan from your own gear →</a></div>'
     + '<div class="nextstop" id="nextstop" style="margin-top:12px"></div></section>';
-  h += '<div class="layout"><aside class="side"><section class="card"><h2>Stat priority</h2><p class="small muted">Value per point for ' + esc(who) + ' at level 60. Capped stats only count up to the cap.</p><ol class="prio">' + pr.rows.map(r => '<li><span class="pbar" style="--w:' + Math.max(8, Math.round(r.rel * 100)) + '%"></span><span class="pl">' + esc(r.label[0].toUpperCase() + r.label.slice(1)) + (r.capped ? ' <small>(to the cap)</small>' : '') + '</span></li>').join('') + '</ol>' + src
+  h += '<div class="layout"><aside class="side"><section class="card"><h2>Stat priority</h2><p class="small muted">Value per point for ' + esc(who) + ' at level 60. Capped stats only count up to the cap.</p>' + priorityHtml(prof) + src
     + '<p class="small muted">Scored for a ' + esc(Object.entries(races).map(([f, r]) => r).join(' / ')) + ' (racials included), with hit counted only up to the raid cap and set bonuses by pieces worn. No cloth for classes that wear heavier armor. Items with no listed source in the data are left out.</p>'
     + '<p class="small"><a href="../">All WoW Forever BiS lists</a></p></section></aside>';
   h += '<div class="mainc card">' + views + '</div></div>\n';

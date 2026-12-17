@@ -17,7 +17,7 @@ let engine, planner, sample, enchants = null;
 const enchantsReady = fetch('data/enchants.json').then(r => r.ok ? r.json() : []).then(j => { enchants = j; if (lastA) renderEnchants(); }).catch(() => { enchants = []; });
 const state = {
   mode: 'sample', live: null, region: 'us', faction: 1, raceKey: 'dwarf', classId: 7, specKey: 'shaman/elemental', setIdx: 0,
-  level: 21, setup: 'two', sources: new Set(['dungeon', 'world', 'crafted']), armor: 'nocloth', hit: '', tab: 'now', specGuess: null,
+  level: 21, setup: 'two', sources: new Set(['dungeon', 'world', 'crafted']), armor: 'nocloth', hit: '', tab: 'now', specGuess: null, unknown: false,
 };
 let owned = {}; try { owned = JSON.parse(localStorage.getItem(LS) || '{}'); } catch { owned = {}; }
 const charKey = () => state.mode === 'live' && state.live ? state.region + '/' + state.live.slug : state.mode;
@@ -120,7 +120,7 @@ function currentGear() {
 function ctxFor(level) {
   const allowed = setupsFor(state.classId, level);
   return {classId: state.classId, level, faction: state.faction, sources: state.sources, armor: state.armor,
-    setup: allowed.includes(state.setup) ? state.setup : (allowed[0] || 'two'), owned: new Set(Object.values(ownedFor()).map(Number))};
+    setup: allowed.includes(state.setup) ? state.setup : (allowed[0] || 'two'), unknown: state.unknown, owned: new Set(Object.values(ownedFor()).map(Number))};
 }
 function profileNow() {
   const prof = engine.profile(state.specKey, state.setIdx, state.raceKey);
@@ -159,7 +159,7 @@ function renderControls() {
   h += '<div class="lbl">Spec' + seg('spec', specs.map(s => [s.key, esc(s.name) + (s.weightSets[0].source === 'fallback' ? '<sup title="Fallback weights, not simulated">*</sup>' : '')]), state.specKey) + '</div>';
   if (sp.weightSets.length > 1) h += '<label class="ws">Weight set <select id="preset">' + sp.weightSets.map((w, i) => '<option value="' + i + '"' + (i === state.setIdx ? ' selected' : '') + '>' + esc(w.name) + '</option>').join('') + '</select></label>';
   h += '<div class="lbl">Your weapons' + seg('setup', setupOpts, state.setup) + '</div>';
-  h += '<div class="lbl">Gear sources to include<div class="checks">' + SOURCES.map(([k, l]) => '<label class="chk"><input type="checkbox" data-src="' + k + '"' + (state.sources.has(k) ? ' checked' : '') + '> ' + l + '</label>').join('') + '</div></div>';
+  h += '<div class="lbl">Gear sources to include<div class="checks">' + SOURCES.map(([k, l]) => '<label class="chk"><input type="checkbox" data-src="' + k + '"' + (state.sources.has(k) ? ' checked' : '') + '> ' + l + '</label>').join('') + '<label class="chk" title="Items the data does not say where to get"><input type="checkbox" data-unknown="1"' + (state.unknown ? ' checked' : '') + '> Unknown source</label></div></div>';
   h += '<div class="lbl">Armor' + seg('armor', [['type', 'Only ' + ARMOR_NAME[top]], ['nocloth', 'No cloth', top === 1], ['any', 'Anything you can wear']], state.armor) + '</div>';
   h += '<div class="ctl-grid two"><label>Target hit % from gear <input id="hit" inputmode="decimal" placeholder="auto: your cap" value="' + esc(state.hit) + '"></label></div>';
   $('controls').innerHTML = h;
@@ -326,6 +326,7 @@ function bind() {
     else if (el.id === 'level') { state.level = Math.max(1, Math.min(60, Math.round(+el.value || 1))); }
     else if (el.id === 'hit') { state.hit = el.value.trim(); }
     else if (el.dataset.src) { el.checked ? state.sources.add(el.dataset.src) : state.sources.delete(el.dataset.src); }
+    else if (el.dataset.unknown) { state.unknown = el.checked; }
     else return;
     rerender();
   });

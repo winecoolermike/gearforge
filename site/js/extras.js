@@ -74,17 +74,38 @@ export function stops(picks, faction, sources, baseEp) {
 }
 
 // ---------- stat priority ----------
+// Stats that matter for each role. Spell penetration is left out on purpose: no spec looks for it on gear,
+// and its per-point weight is high only because so little of it exists on items.
+const ROLE_STATS = {
+  healer:   ['HealingPower', 'MP5', 'Spirit', 'Intellect', 'CritRating', 'HasteRating'],
+  caster:   ['SpellDamage', 'HitRating', 'CritRating', 'HasteRating', 'Intellect', 'Spirit', 'MP5', 'ShadowDamage', 'FireDamage', 'FrostDamage', 'NatureDamage', 'ArcaneDamage', 'HolyDamage'],
+  physical: ['Strength', 'Agility', 'AttackPower', 'RangedAttackPower', 'HitRating', 'ExpertiseRating', 'CritRating', 'HasteRating', 'ArmorPenetration', 'Intellect', 'SpellDamage', 'MP5'],
+  tank:     ['Stamina', 'DefenseRating', 'DodgeRating', 'ParryRating', 'BlockRating', 'BlockValue', 'Strength', 'Agility', 'HitRating', 'ExpertiseRating', 'CritRating', 'AttackPower', 'SpellDamage'],
+};
+const CAPPED = new Set(['HitRating', 'ExpertiseRating']);
+export function specRole(prof) {
+  const s = prof.stats || {}, key = prof.spec?.key || '';
+  if (/protection/.test(key) || (s.DefenseRating || 0) > 0) return 'tank';
+  if ((s.HealingPower || 0) > 0 && !/shadow|balance|feral|retribution|enhancement/.test(key)) return 'healer';
+  if ((s.SpellDamage || 0) > 0 && !/enhancement|retribution/.test(key)) return 'caster';
+  return 'physical';
+}
 export function priority(prof, n = 7) {
-  const w = Object.entries(prof.stats || {}).filter(([k, v]) => v > 0 && k !== 'Armor' && k !== 'BonusArmor');
-  const pseudo = [['MainHandDps', 'main-hand weapon damage'], ['RangedDps', 'ranged weapon damage']].filter(([k]) => prof.pseudo?.[k] > 0);
+  const st = prof.stats || {}, role = specRole(prof);
+  const allow = ROLE_STATS[role];
+  let w = Object.entries(st).filter(([k, v]) => v > 0 && allow.includes(k));
   const top = Math.max(...w.map(x => x[1]), 1e-9);
-  const rows = w.sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => ({k, label: STAT_LABEL[k] || k, rel: v / top, capped: !!prof.caps?.[k]}));
-  return {rows, pseudo: pseudo.map(x => x[1])};
+  w = w.filter(([, v]) => v >= top * 0.12).sort((a, b) => b[1] - a[1]).slice(0, n);
+  const base = Math.max(...w.map(x => x[1]), 1e-9);
+  const rows = w.map(([k, v]) => ({k, label: STAT_LABEL[k] || k, rel: v / base, capped: CAPPED.has(k)}));
+  const pseudo = [['MainHandDps', 'main-hand weapon damage'], ['RangedDps', 'ranged weapon damage'], ['OffHandDps', 'off-hand weapon damage']].filter(([k]) => prof.pseudo?.[k] > 0);
+  return {rows, role, skippedPen: (st.SpellPiercing || 0) > 0, pseudo: pseudo.map(x => x[1])};
 }
 export function priorityHtml(prof) {
   const p = priority(prof);
-  return '<ol class="prio">' + p.rows.map(r => '<li><span class="pbar" style="--w:' + Math.max(8, Math.round(r.rel * 100)) + '%"></span><span class="pl">' + esc(r.label[0].toUpperCase() + r.label.slice(1)) + (r.capped ? ' <small>(to the cap)</small>' : '') + '</span></li>').join('') + '</ol>'
-    + (p.pseudo.length ? '<p class="tiny muted">Weapon damage also counts (' + esc(p.pseudo.join(', ')) + ').</p>' : '');
+  return '<ol class="prio">' + p.rows.map(r => '<li><span class="pbar" style="--w:' + Math.max(8, Math.round(r.rel * 100)) + '%"></span><span class="pl">' + esc(r.label[0].toUpperCase() + r.label.slice(1)) + (r.capped ? ' <small class="go">valuable up to the cap</small>' : '') + '</span></li>').join('') + '</ol>'
+    + (p.pseudo.length ? '<p class="tiny muted">Weapon damage also counts (' + esc(p.pseudo.join(', ')) + ').</p>' : '')
+    + (p.skippedPen ? '<p class="tiny muted">Spell penetration is left out: it only helps against resistant enemies and is rarely worth gearing for.</p>' : '');
 }
 
 // ---------- enchants ----------
