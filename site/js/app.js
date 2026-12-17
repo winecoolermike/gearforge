@@ -9,6 +9,27 @@ const link = it => it.fromBlizzard ? '<span class="q' + (it.q || 1) + '">' + esc
 const BADGE = {sim: ['sim', 'Simulated by WoWSims'], preset: ['preset', 'WoWSims preset weights'], fallback: ['fallback', 'Fallback weights, not simulated']};
 const ROLE = {dps: 'damage', tank: 'tank', healer: 'healer', 'dps/tank': 'damage or tank'};
 
+// ---------- SEO: page title and description follow the chosen spec ----------
+// The plain home page keeps its static title from index.html (also what search
+// engines see after rendering). The title follows the spec when the URL names a
+// race, class or spec, or once the visitor changes class or spec.
+let seoDynamic = (() => { const q = new URLSearchParams(location.search); return !!(q.get('spec') || q.get('class') || q.get('race')); })();
+const setMeta = (sel, value) => { const el = document.head.querySelector(sel); if (el) el.setAttribute('content', value); };
+function updateSeo() {
+  if (!seoDynamic) return;
+  const cls = CLASSES[state.classId]?.name, sp = engine.specByKey[state.specKey];
+  if (!cls || !sp) return;
+  let who = sp.name + ' ' + cls;
+  if (sp.name === cls) who = cls;                       // e.g. a spec named after its class
+  // Keep titles near 60 characters: drop the brand on long spec names (e.g. Beast Mastery Hunter).
+  const title = who.length >= 20 ? who + ' BiS & Upgrades – WoW Forever' : who + ' BiS & Upgrades – WoW Forever | GearForge';
+  const desc = 'WoW Forever ' + who + ' BiS list and upgrade finder: next gear upgrades biggest first, every slot ranked BiS, Great, Good or Option by level.';
+  document.title = title;
+  setMeta('meta[name="description"]', desc);
+  for (const k of ['og:title', 'twitter:title']) setMeta('meta[property="' + k + '"], meta[name="' + k + '"]', title);
+  for (const k of ['og:description', 'twitter:description']) setMeta('meta[property="' + k + '"], meta[name="' + k + '"]', desc);
+}
+
 let engine, sample = null;
 const state = {faction: 1, raceKey: 'dwarf', classId: 7, specKey: 'shaman/elemental', setIdx: 0, level: 21, gearMode: 'sample', live: null};
 
@@ -130,6 +151,7 @@ function render() {
     if (!s) return '<p class="hint">Set ' + sid + ': ' + n + ' pieces (bonus not in WoWSims auto-parsed list; not scored).</p>';
     return '<p><b>' + esc(s.name) + '</b> · ' + n + ' worn<br>' + s.bonuses.map(b => '<span class="' + (n >= b.pieces ? 'gr' : 'zero') + '">(' + b.pieces + ') ' + esc(b.text) + (b.valued ? '' : ' <i>(not scored)</i>') + '</span>').join('<br>') + '</p>';
   }).join('') : '';
+  updateSeo();
   setStatus(ch.empty ? 'Showing a fresh ' + p.surname + ' at level ' + state.level + ' with nothing equipped.' : 'Showing the SAMPLE Dwarf shaman (made up, real items). Live character lookup is coming soon.');
   window.WH?.Tooltips?.refreshLinks?.();
 }
@@ -144,8 +166,8 @@ function srcLine(it) {
 const rerender = () => { syncPickers(); render(); };
 document.querySelectorAll('.segbtn').forEach(b => b.addEventListener('click', () => { state.faction = +b.dataset.faction; state.live = null; rerender(); }));
 $('race').addEventListener('change', e => { state.raceKey = e.target.value; state.live = null; rerender(); });
-$('cls').addEventListener('change', e => { state.classId = +e.target.value; state.live = null; state.setIdx = 0; if (state.classId !== 7) state.gearMode = 'empty'; rerender(); });
-$('spec').addEventListener('change', e => { state.specKey = e.target.value; state.setIdx = 0; rerender(); });
+$('cls').addEventListener('change', e => { seoDynamic = true; state.classId = +e.target.value; state.live = null; state.setIdx = 0; if (state.classId !== 7) state.gearMode = 'empty'; rerender(); });
+$('spec').addEventListener('change', e => { seoDynamic = true; state.specKey = e.target.value; state.setIdx = 0; rerender(); });
 $('preset').addEventListener('change', e => { state.setIdx = +e.target.value; rerender(); });
 $('gearMode').addEventListener('change', e => { state.gearMode = e.target.value; if (state.gearMode === 'sample') state.level = Math.max(state.level, 1); rerender(); });
 $('level').addEventListener('change', e => { state.level = Math.max(1, Math.min(60, +e.target.value || 21)); rerender(); });

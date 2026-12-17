@@ -1,0 +1,5 @@
+# GearForge robots.txt. When MyNextUpgrade.com is connected, update the Sitemap URL below.
+User-agent: *
+Allow: /
+
+Sitemap: https://winecoolermike.github.io/gearforge/sitemap.xml

@@ -73,3 +73,9 @@ footer .small{font-size:12px}
 details.more{border:0}details.more summary{padding:6px 0;min-height:0;font-size:13px;color:var(--cy)}
 .racials{list-style:none;padding:0;margin:6px 0 0;font-size:14px}.racials li{padding:6px 0;border-top:1px solid var(--line)}
 .tag{font-size:11px;font-weight:800;padding:1px 6px;border-radius:5px;margin-right:6px}.tag.modeled{background:var(--gr);color:#03141c}.tag.shown{background:var(--cy);color:#03141c}.tag.info{background:#16224a;color:var(--mut)}
+/* SEO pass: H1 reuses the old tagline look; intro and FAQ text block */
+h1.h1{font-size:16px;font-weight:700;line-height:1.45}
+.intro{margin:6px 0 0;color:var(--mut);font-size:14px}
+.faq h3{margin:14px 0 4px;font-size:16px;color:var(--cy)}
+.faq h3:first-child{margin-top:0}
+.faq p{margin:0;color:#c9d4f5;font-size:14px}
